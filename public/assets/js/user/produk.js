@@ -91,8 +91,9 @@ function letak(p) {
     h.n++;
   });
   const banyakLantai = db.rak.lantai.length > 1;
+  const arah = petunjukRak(p.rak);
   isi("letakKet", `<b>Iki lo barang e!</b> Cari rak <mark class="rakmini"><i aria-hidden="true"></i>${esc(p.rak)}</mark>
-    yang ditandai biru${banyakLantai ? ` di <b>${esc(db.rak.lantai[lantai].nama)}</b>` : ""} — garis hijau adalah pintu masuk.
+    yang ditandai biru${banyakLantai ? ` di <b>${esc(db.rak.lantai[lantai].nama)}</b>` : ""}${arah ? `. Dari pintu masuk (garis hijau), raknya <b>${arah}</b>.` : " — garis hijau adalah pintu masuk."}
     <a href="cari.html?rak=${encodeURIComponent(p.rak)}">Barang lain di rak ini</a>`);
   denahToko("letak", jumlah, { klik: false, aktif: p.rak, piksel: 16 });
 }

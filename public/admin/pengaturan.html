@@ -50,6 +50,24 @@
         </div>
       </div>
     </section>
+
+    <!-- QR toko: ditempel di pintu/kasir, membuka halaman cari tanpa akun -->
+    <section class="card" id="posterQr">
+      <h2>QR Toko</h2>
+      <div class="qrtoko">
+        <div class="qrgambar" id="qrGambar"></div>
+        <div class="qrinfo">
+          <b class="qrnama" id="qrNama"></b>
+          <p>Scan untuk cari barang &amp; lihat raknya</p>
+          <code id="qrUrl"></code>
+          <span class="petunjuk">Tempel di pintu masuk atau kasir. Pembeli tidak perlu daftar.</span>
+          <div class="btns">
+            <button class="primary" id="qrCetak" type="button">Cetak</button>
+            <button class="btn" id="qrUnduh" type="button">Unduh gambar</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
 </div>
@@ -59,6 +77,7 @@
 <script src="../assets/js/core/ui.js"></script>
 <script src="../assets/js/core/store.js"></script>
 <script src="../assets/js/core/kelola.js"></script>
+<script src="../assets/js/core/qr.js"></script>
 <script src="../assets/js/core/mulai.js" data-halaman="../assets/js/admin/pengaturan.js"></script>
 </body>
 </html>

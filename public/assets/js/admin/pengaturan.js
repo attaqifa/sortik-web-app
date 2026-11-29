@@ -62,5 +62,41 @@ el("t-simpan").onclick = async () => {
       .filter(([bank]) => bank)
       .map(([bank, nomor = "", atasNama = ""]) => ({ bank, nomor, atasNama }))
   });
-  if (ok) isi("t-info", "✓ Tersimpan — langsung dipakai halaman checkout pembeli.");
+  if (ok) { isi("t-info", "✓ Tersimpan — langsung dipakai halaman checkout pembeli."); gambarQr(); }
+};
+
+/* store QR: opens the guest search page of this deployment */
+const urlCari = new URL("../user/cari.html", location.href).href;
+function gambarQr() {
+  isi("qrGambar", qrSvg(urlCari, "Kode QR halaman cari barang"));
+  el("qrNama").textContent = db.toko.nama;
+  el("qrUrl").textContent = urlCari;
+}
+gambarQr();
+
+/* print only the QR card (see @media print in app.css) */
+el("qrCetak").onclick = () => {
+  document.body.classList.add("cetak-qr");
+  window.print();
+  document.body.classList.remove("cetak-qr");
+};
+
+/* PNG for printing elsewhere: draw the SVG onto a canvas, 1000 px wide */
+el("qrUnduh").onclick = () => {
+  const gambar = new Image();
+  gambar.onload = () => {
+    const kanvas = document.createElement("canvas");
+    kanvas.width = kanvas.height = 1000;
+    const k = kanvas.getContext("2d");
+    k.imageSmoothingEnabled = false;
+    k.drawImage(gambar, 0, 0, 1000, 1000);
+    kanvas.toBlob((blob) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "qr-toko.png";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }, "image/png");
+  };
+  gambar.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(qrSvg(urlCari));
 };

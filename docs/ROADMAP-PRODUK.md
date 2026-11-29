@@ -28,7 +28,6 @@ rapi), dan **pemilik toko** (tahu kondisi penjualan dan keuangan).
 ### 1. Mode tamu: cari letak barang tanpa login (prioritas pertama)
 - Pembeli bisa melihat katalog, mencari, dan melihat letak rak tanpa akun. Login baru diminta saat checkout.
 - QR code di pintu masuk dan kasir yang membuka halaman pencarian toko.
-- Mode kiosk untuk tablet di dalam toko (hanya pencarian dan denah).
 - Rak tujuan disorot di denah, plus petunjuk teks (contoh: "Lantai 1, rak B3, tingkat atas").
 - Biaya: **gratis**, hanya perubahan aplikasi.
 

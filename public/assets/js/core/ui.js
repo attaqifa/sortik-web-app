@@ -40,6 +40,26 @@ const labelRak = (kode) => {
 /* nomor lantai tempat rak berkode itu (−1 bila tidak ketemu) */
 const lantaiDari = (kode) => db.rak.lantai.findIndex((l) => (l.daftar || []).some((r) => r.kode === kode));
 
+/* where a shelf sits as seen from the entrance, in words: "di bagian belakang, sebelah kiri".
+   Depth is split in thirds of the floor; "lurus" when within 15% of the door's centre line. */
+function petunjukRak(kode) {
+  const L = db.rak.lantai[lantaiDari(kode)];
+  const r = L && L.daftar.find((x) => x.kode === kode);
+  if (!r) return "";
+  const W = Math.max(8, +L.lebar || 24), H = Math.max(6, +L.tinggi || 18);
+  const { sisi, pos } = gayaPintu(L, 1);
+  const cx = r.x + r.w / 2, cy = r.y + r.h / 2, pintu = pos + 1.5;
+  /* [depth 0..1 away from the door, sideways offset (+ = right), wall length] */
+  const [dalam, samping, panjang] = sisi === "atas" ? [cy / H, pintu - cx, W]
+    : sisi === "kiri" ? [cx / W, cy - pintu, H]
+      : sisi === "kanan" ? [(W - cx) / W, pintu - cy, H]
+        : [(H - cy) / H, cx - pintu, W];
+  const lurus = Math.abs(samping) < panjang * 0.15;
+  if (dalam < 1 / 3 && lurus) return "tepat di depan pintu";
+  const jauh = dalam < 1 / 3 ? "dekat pintu" : dalam < 2 / 3 ? "di tengah toko" : "di bagian belakang";
+  return `${jauh}, ${lurus ? "lurus dari pintu" : samping < 0 ? "sebelah kiri" : "sebelah kanan"}`;
+}
+
 /* loloskan HTML: nama lantai/kode rak ketikan pengguna jadi aman */
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
