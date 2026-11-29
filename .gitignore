@@ -20,9 +20,8 @@ backend/uploads/*
 .idea/
 graphify-out/
 
-# Pengujian dan dokumen internal (tes di akar saja; backend/tests tetap dilacak)
+# Pengujian (tes di akar saja; backend/tests tetap dilacak)
 /tests/
-docs/
 
 # Log dan berkas sistem
 *.log
@@ -30,5 +29,6 @@ nohup.out
 .DS_Store
 Thumbs.db
 node_modules/
-backend/db/migrasi/2026-11-21-sesi-berkas.sql
-output/pdf/Dokumentasi Belajar Sortik - Panduan Visual.pdf
+
+# Hasil ekspor lokal (PDF dokumentasi, dll)
+output/

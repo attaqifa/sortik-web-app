@@ -11,7 +11,7 @@ Aplikasi web toko elektronik untuk mengelola katalog, lokasi rak, pesanan, dan k
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
 ![Tanpa framework](https://img.shields.io/badge/framework-none-2563EB)
 
-[Fitur](#fitur) · [Memulai](#memulai) · [Alur Pesanan](#alur-pesanan) · [Struktur Proyek](#struktur-proyek) · [Keamanan](#keamanan) · [Deployment](#deployment)
+[Fitur](#fitur) · [Memulai](#memulai) · [Alur Pesanan](#alur-pesanan) · [Struktur Proyek](#struktur-proyek) · [Keamanan](#keamanan) · [Deployment](#deployment) · [Roadmap](#roadmap)
 
 </div>
 
@@ -97,6 +97,31 @@ Tidak membutuhkan Docker, Composer, atau Node.js untuk menjalankan aplikasi.
 
 5. Buka <http://127.0.0.1:8080/>.
 
+### Alternatif: Docker Compose
+
+`docker-compose.yml` menjalankan PostgreSQL, aplikasi (Apache + mod_php), dan Cloudflare Tunnel (opsional).
+
+1. Salin `.env.example` ke `.env` dan isi `DB_NAME`, `DB_USER`, `DB_PASS`. `DB_HOST` diatur otomatis ke `db`.
+2. Jalankan database dan aplikasi saja (tanpa tunnel):
+
+   ```bash
+   docker compose up -d db app
+   ```
+
+   Skema dibuat otomatis saat volume database pertama kali dibuat.
+
+3. Isi data contoh bila perlu (hanya untuk pengembangan, karena kata sandi akun contoh tercantum di README ini):
+
+   ```bash
+   docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < backend/db/seed.sql
+   ```
+
+4. Buka <http://127.0.0.1:8080/>.
+
+Untuk membuka aplikasi ke internet, isi `TUNNEL_TOKEN` dan `PROXY_TEPERCAYA=1` di `.env`, lalu jalankan
+`docker compose up -d`. Jangan isi data contoh pada instalasi yang dapat diakses publik; buat akun admin
+sendiri dan hapus akun contoh.
+
 ### Akun awal
 
 Dibuat oleh `seed.sql`. Kata sandi semua akun: `Sortik#2026`.
@@ -141,6 +166,10 @@ Checkout ──► stok dicadangkan ──► konfirmasi bayar ──► Menungg
 │   ├── cron/                Pembatalan pesanan kedaluwarsa
 │   ├── tests/               Tes balapan stok
 │   └── uploads/             Kosong; unggahan disimpan di tabel berkas
+├── docker/                  Konfigurasi Apache untuk image Docker
+├── docs/                    Dokumen produk (roadmap)
+├── Dockerfile
+├── docker-compose.yml       PostgreSQL + aplikasi + Cloudflare Tunnel (opsional)
 └── .env.example
 ```
 
@@ -193,4 +222,11 @@ aplikasi) agar pembatas login dan pendaftaran membaca IP asli pengunjung, bukan 
 | "Data gagal dimuat" | Periksa `.env` dan pastikan PostgreSQL berjalan; lihat log di terminal server. |
 | Tidak bisa masuk | Pastikan `seed.sql` sudah dijalankan; tunggu 60 detik bila terkena pembatas. |
 
-Tim rak sortik 2026
+## Roadmap
+
+Arah pengembangan produk (layanan gratis untuk banyak toko, mode tamu, dan lainnya) dicatat di
+[docs/ROADMAP-PRODUK.md](docs/ROADMAP-PRODUK.md).
+
+---
+
+<div align="center">Dikembangkan oleh Tim SORTIK · 2026</div>
