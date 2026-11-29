@@ -19,34 +19,27 @@
 
     <div class="hero">
       <h2>Iki lo <span>barang</span> e!</h2>
-      <p>Temukan produk lebih cepat, kelola rak lebih rapi, dan pantau operasional toko dalam satu sistem terpadu.</p>
+      <ul class="manfaat">
+        <li><span class="ikon" data-lucide="map-pin"></span>Letak rak tampil di denah toko</li>
+        <li><span class="ikon" data-lucide="tag"></span>Harga &amp; stok selalu terbaru</li>
+        <li><span class="ikon" data-lucide="store"></span>Ambil di toko atau minta diantar</li>
+      </ul>
     </div>
 
     <footer><b>Tim Rak</b></footer>
   </aside>
 
   <section class="form">
-    <h2>Masuk ke akun</h2>
-    <p>Pilih role lalu masukkan kredensial Anda.</p>
+    <h2>Masuk</h2>
+    <p>Masuk untuk memesan barang.</p>
 
     <form method="post" action="#">
-      <div class="roles">
-        <input type="radio" name="role" id="pembeli" value="pembeli" checked>
-        <label for="pembeli"><span class="ikon" data-lucide="user-round"></span><span>Pembeli</span></label>
-
-        <input type="radio" name="role" id="staff" value="staff">
-        <label for="staff"><span class="ikon" data-lucide="package"></span><span>Staff Toko</span></label>
-
-        <input type="radio" name="role" id="admin" value="admin">
-        <label for="admin"><span class="ikon" data-lucide="shield-check"></span><span>Admin Toko</span></label>
-      </div>
-
       <label for="email">Email</label>
-      <input type="email" id="email" name="email" required placeholder="Masukkan email...">
+      <input type="email" id="email" name="email" required placeholder="nama@email.com" autocomplete="email">
 
       <label for="password">Kata Sandi</label>
       <div class="sandi">
-        <input type="password" id="password" name="password" required placeholder="Masukkan kata sandi...">
+        <input type="password" id="password" name="password" required placeholder="Kata sandi" autocomplete="current-password">
         <button type="button" class="lihat" aria-label="Lihat kata sandi"><span class="ikon terbuka" data-lucide="eye"></span><span class="ikon tertutup" data-lucide="eye-off"></span></button>
       </div>
 
@@ -56,8 +49,11 @@
 
     </form>
 
-    <p class="switch">Belum punya akun? <a href="daftar.html">Daftar</a></p>
-    <p class="switch"><a href="../user/cari.html">Cari barang tanpa masuk</a></p>
+    <div class="atau"><span>atau</span></div>
+    <a class="tamu" id="lihatDulu" href="../user/index.html"><span class="ikon" data-lucide="search"></span>Lihat-lihat dulu</a>
+
+    <p class="switch">Belum punya akun? <a href="daftar.html">Daftar gratis</a></p>
+    
   </section>
 
 </main>

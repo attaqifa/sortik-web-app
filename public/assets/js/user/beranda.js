@@ -9,27 +9,47 @@ const sorotan = [...adaStok.filter((p) => p.diskon > 0).sort((a, b) => b.diskon 
   .find((p) => galeriProduk(p)[0]);
 
 const tamu = db.akun.id == null;
-const jmlRak = semuaRak().length;
-const jmlLantai = db.rak.lantai.length;
+
+/* popular shortcuts under the search box: categories with the most products in stock */
+const populer = db.kategori
+  .map((k) => [k, adaStok.filter((p) => p.kategori === k.id).length])
+  .filter(([, n]) => n).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => k);
 
 isi("hero", `<div class="heroTeks">
-  <span class="label">${tamu ? "Selamat datang" : `Halo, <b>${esc(db.akun.nama.split(" ")[0])}</b>`}</span>
-  <h2>${esc(db.toko.nama)}</h2>
-  <p>Cari barang elektronik, lihat di rak mana letaknya, pesan dari sini, lalu ambil di toko atau minta diantar.</p>
-  <div class="aksi">
-    <a class="btn putih" href="cari.html"><span class="ikon" data-lucide="map"></span>Cari di denah toko</a>
-    ${tamu ? `<a class="btn putih garis" href="${keMasuk()}">Masuk untuk memesan</a>` : `<a class="btn putih garis" href="pesan.html">Pesanan saya</a>`}
+  <h2>Cari barangnya,<br>langsung tahu <span>raknya</span>.</h2>
+  <p>${tamu ? "" : `Halo, <b>${esc(db.akun.nama.split(" ")[0])}</b>! `}${tamu ? "Ketik nama barangnya. Harga, stok, dan raknya langsung muncul." : "Mau cari apa hari ini?"}</p>
+  <form class="herocari" action="cari.html" method="get" role="search">
+    <span class="ikon" data-lucide="search"></span>
+    <input type="search" name="q" placeholder="Cari charger, kabel, lampu…" aria-label="Cari barang" autocomplete="off">
+    <button type="submit">Cari</button>
+  </form>
+  <div class="herosaran">
+    ${populer.map((k) => `<a href="cari.html?kat=${encodeURIComponent(k.id)}">${esc(k.nama)}</a>`).join("")}
   </div>
   <div class="herofakta">
     <span><span class="ikon" data-lucide="clock"></span>${esc(db.toko.jam || "Buka setiap hari")}</span>
-    <span><span class="ikon" data-lucide="layout-grid"></span>${jmlRak} rak${jmlLantai > 1 ? ` · ${jmlLantai} lantai` : ""}</span>
-    <span><span class="ikon" data-lucide="package"></span>${adaStok.length} produk tersedia</span>
   </div>
 </div>
 ${sorotan ? `<a class="heroBanner" href="produk.html?id=${sorotan.id}" title="Lihat ${esc(sorotan.nama)}">
   <img src="${urlGambar(galeriProduk(sorotan)[0])}" alt="${esc(sorotan.nama)}">
   <div class="heroTag"><span>${sorotan.diskon ? `Diskon ${sorotan.diskon}%` : "Pilihan toko"}</span><b>${esc(sorotan.nama)}</b><em>${rp(hargaJual(sorotan))}${sorotan.diskon ? ` <s>${rp(sorotan.harga)}</s>` : ""}</em></div>
 </a>` : ""}`);
+
+/* ---------- pengunjung: tiga langkah belanja + ajakan buat akun gratis ---------- */
+el("tamuWrap").hidden = !tamu;
+if (tamu) isi("tamuWrap", `<ol class="langkah" aria-label="Cara belanja">
+    <li><span class="titik"><span class="ikon" data-lucide="search"></span></span><b>Cari barang</b></li>
+    <li><span class="titik"><span class="ikon" data-lucide="map-pin"></span></span><b>Lihat raknya</b></li>
+    <li><span class="titik"><span class="ikon" data-lucide="shopping-bag"></span></span><b>Pesan &amp; ambil</b></li>
+  </ol>
+  <div class="ajak">
+    <b>Mau pesan dari HP?</b>
+    <p>Cukup nama, email, dan kata sandi.</p>
+    <div class="aksi">
+      <a class="btn primary" href="../auth/daftar.html?kembali=index.html">Daftar gratis</a>
+      <a class="btn" href="${keMasuk()}">Masuk</a>
+    </div>
+  </div>`);
 
 /* ---------- pesanan berjalan: strip ringkas, hanya bila ada ---------- */
 const jalan = pesananku().filter(aktif).sort((a, b) => b.tanggal.localeCompare(a.tanggal));

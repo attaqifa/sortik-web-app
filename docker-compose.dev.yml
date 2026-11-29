@@ -1,0 +1,45 @@
+# Local development stack: preview changes at http://localhost:8081 before deploying.
+# Separate from docker-compose.yml (own project name, own database, no Cloudflare tunnel),
+# so nothing here is exposed to the internet or touches the production containers.
+#
+#   Start:  docker compose -f docker-compose.dev.yml up -d --build
+#   Stop:   docker compose -f docker-compose.dev.yml down
+#   Reset DB (delete all dev data): docker compose -f docker-compose.dev.yml down -v
+#
+# public/ and backend/ are mounted from this folder, so edits show up after a browser refresh
+# (no rebuild needed). Rebuild only after changing Dockerfile or docker/sortik.conf.
+name: sortik-dev
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASS}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./backend/db/skema.sql:/docker-entrypoint-initdb.d/01-skema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_SSLMODE: disable
+    ports:
+      - "127.0.0.1:8081:10000"
+    volumes:
+      - ./public:/app/public
+      - ./backend:/app/backend
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:

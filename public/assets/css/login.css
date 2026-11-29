@@ -86,34 +86,18 @@ h1, h2 { font-family: var(--judul); letter-spacing: -.02em; }
 .form h2 { font-size: 30px; font-weight: 700; }
 .form > p { color: var(--tinta-3); margin: 8px auto 20px; }
 
-/* kartu pilihan peran */
-.roles {
-  position: relative;   /* jangkar input radio tersembunyi — tanpa ini halaman melebar ke samping */
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 30px;
-}
-.roles input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.roles label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 8px;
-  background: var(--kertas);
-  border: 1px solid var(--bidang);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background var(--cepat), border-color var(--cepat);
-}
-.roles label:hover { border-color: #bdb6a8; background: var(--sorot); }
-.roles label .ikon { width: 26px; height: 26px; color: var(--tinta-3); transition: color var(--cepat); }
-.roles label span { font-size: 14px; font-weight: 600; color: var(--tinta-2); transition: color var(--cepat); }
-.roles input:checked + label { background: var(--kertas); border-color: var(--biru-navy); box-shadow: inset 0 0 0 1px var(--biru-navy); }
-.roles input:checked + label .ikon { color: var(--aksen); }
-.roles input:checked + label span { color: var(--biru-navy); }
-.roles input:focus-visible + label { outline: 2px solid var(--biru); outline-offset: 2px; }
+/* manfaat untuk pembeli di panel kiri */
+.manfaat { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; list-style: none; }
+.manfaat li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: #e6ebf2; }
+.manfaat .ikon { width: 18px; height: 18px; flex: none; color: #f6b48a; }
+
+/* pemisah "atau" + tombol jelajah tanpa akun */
+.atau { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 13px; color: var(--tinta-3); }
+.atau::before, .atau::after { content: ""; flex: 1; height: 1px; background: var(--bidang); }
+.form a.tamu { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; padding: 14px; font-size: 15px; font-weight: 700; color: var(--biru-navy); text-decoration: none; background: var(--kertas); border: 1px solid var(--bidang); border-radius: 10px; transition: background var(--cepat), border-color var(--cepat); }
+.form a.tamu:hover { background: var(--sorot); border-color: #bdb6a8; }
+.form a.tamu:focus-visible { outline: 2px solid var(--biru); outline-offset: 2px; }
+.form a.tamu .ikon { width: 18px; height: 18px; color: var(--aksen); }
 
 /* field + tombol; tautan masuk <-> daftar
    (input sandi dibungkus .sandi — pakai selektor keturunan, bukan anak langsung) */
@@ -186,12 +170,13 @@ h1, h2 { font-family: var(--judul); letter-spacing: -.02em; }
     align-self: auto;
     flex: none;
     padding: 32px 24px; }
-  .form { padding: 40px 22px; height: auto; }
-}
-
-/* layar sempit: kartu peran menumpuk */
-@media (max-width: 380px) {
-  .roles { grid-template-columns: 1fr; }
+  .form { padding: 32px 22px 40px; height: auto; }
+  /* HP: panel kiri diringkas agar form langsung terlihat */
+  .promo { gap: 18px; padding: 24px 22px; }
+  .promo footer, .hero p { display: none; }
+  .hero h2 { font-size: 28px; margin-bottom: 0; }
+  .manfaat { margin-top: 14px; gap: 8px; }
+  .manfaat li { font-size: 13.5px; }
 }
 
 /* hormati preferensi animasi sistem */

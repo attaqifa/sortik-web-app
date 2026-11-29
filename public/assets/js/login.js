@@ -23,6 +23,9 @@ const TUJUAN = { pembeli: "../user/index.html", staff: "../staff/index.html", ad
 const kembali = new URLSearchParams(location.search).get("kembali") || "";
 const tujuanPembeli = /^[a-z]+\.html(\?[\w=&%.+-]*)?$/.test(kembali) ? "../user/" + kembali : TUJUAN.pembeli;
 if (kembali) document.querySelectorAll('a[href="daftar.html"], a[href="login.html"]').forEach((a) => { a.search = "?kembali=" + encodeURIComponent(kembali); });
+/* "browse without an account" goes back to the page the guest came from */
+const lihatDulu = document.getElementById("lihatDulu");
+if (lihatDulu) lihatDulu.href = tujuanPembeli;
 
 /* pesan galat inline di bawah form */
 const galat = (teks) => {
@@ -45,11 +48,9 @@ document.querySelectorAll("form").forEach((f) => {
 
     /* ---------- daftar: buat akun pembeli baru ----------
        Peran selalu "pembeli" — staf/admin ditetapkan pemilik lewat data awal. */
-    if (data.konfirmasi) {
+    if (data.nama) {
       if (data.password.value.length < 8)
         return galat("Kata sandi minimal 8 karakter.");
-      if (data.password.value !== data.konfirmasi.value)
-        return galat("Kata sandi belum sama — ulangi dengan benar.");
       const { data: hasil, error } = await api.post("/daftar", {
         nama: data.nama.value.trim(), email: data.email.value.trim(), sandi: data.password.value,
       });
@@ -58,9 +59,10 @@ document.querySelectorAll("form").forEach((f) => {
       return;
     }
 
-    /* ---------- masuk: server memeriksa sandi, peran, status akun, dan pembatas percobaan ---------- */
+    /* ---------- masuk: server memeriksa sandi, status akun, dan pembatas percobaan;
+       tujuan halaman mengikuti peran akun yang tersimpan di server ---------- */
     const { data: hasil, error } = await api.post("/masuk", {
-      email: data.email.value.trim(), sandi: data.password.value, peran: data.role ? data.role.value : undefined,
+      email: data.email.value.trim(), sandi: data.password.value,
     });
     if (error) return galat(error);
 
@@ -68,7 +70,7 @@ document.querySelectorAll("form").forEach((f) => {
   };
 });
 
-/* ikon kartu peran (daftar tak punya — aman kosong) */
+/* ikon Lucide di panel & tombol */
 if (window.lucide) lucide.createIcons();
 
 /* kolom sandi: lihat/sembunyi + catatan Caps Lock */
@@ -89,16 +91,3 @@ document.querySelectorAll(".sandi").forEach((kotak) => {
   input.addEventListener("keyup", cek);
   input.addEventListener("blur", () => (tanda.hidden = true));
 });
-
-/* daftar: dua sandi harus sama */
-const konfirmasi = document.getElementById("konfirmasi");
-if (konfirmasi) {
-  const utama = document.getElementById("password");
-  const samakan = () => {
-    konfirmasi.setCustomValidity(
-      konfirmasi.value && konfirmasi.value !== utama.value ? "Kata sandi belum sama" : ""
-    );
-  };
-  konfirmasi.addEventListener("input", samakan);
-  utama.addEventListener("input", () => konfirmasi.setCustomValidity(""));
-}
