@@ -18,7 +18,7 @@ isi("hero", `<div class="heroTeks">
   <p>Cari barang elektronik, lihat di rak mana letaknya, pesan dari sini, lalu ambil di toko atau minta diantar.</p>
   <div class="aksi">
     <a class="btn putih" href="cari.html"><span class="ikon" data-lucide="map"></span>Cari di denah toko</a>
-    ${tamu ? `<a class="btn putih garis" href="../auth/login.html">Masuk untuk memesan</a>` : `<a class="btn putih garis" href="pesan.html">Pesanan saya</a>`}
+    ${tamu ? `<a class="btn putih garis" href="${keMasuk()}">Masuk untuk memesan</a>` : `<a class="btn putih garis" href="pesan.html">Pesanan saya</a>`}
   </div>
   <div class="herofakta">
     <span><span class="ikon" data-lucide="clock"></span>${esc(db.toko.jam || "Buka setiap hari")}</span>

@@ -53,7 +53,7 @@ const urlGambar = (value) => {
 /* masukkan ke keranjang (di server). Pengunjung diarahkan masuk dulu. Mengembalikan true bila berhasil. */
 async function masukKeranjang(id, n = 1) {
   const r = await keranjangTambah(id, n);
-  if (r.masuk) { notif("Masuk dulu untuk berbelanja."); setTimeout(() => { location.href = "../auth/login.html"; }, 900); return false; }
+  if (r.masuk) { notif("Masuk dulu untuk berbelanja."); setTimeout(() => { location.href = keMasuk(); }, 900); return false; }
   if (r.error) { notif(r.error); return false; }
   gambarSidebar();
   return true;

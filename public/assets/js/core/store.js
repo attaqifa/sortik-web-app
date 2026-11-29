@@ -5,6 +5,11 @@ const PERAN = { pembeli: "Pembeli", staff: "Staff Toko", admin: "Admin Toko" };
 const FOLDER = { user: "pembeli", staff: "staff", admin: "admin" };
 const TUJUAN_PERAN = { pembeli: "../user/index.html", staff: "../staff/index.html", admin: "../admin/index.html" };
 const peran = FOLDER[(location.pathname.match(/\/(user|staff|admin)\//) || [])[1]] || "pembeli";
+/* pages a guest (no account) may open: browse, search, and product/shelf location */
+const HALAMAN_TAMU = ["index.html", "cari.html", "produk.html"];
+const halamanIni = () => location.pathname.split("/").pop() || "index.html";
+/* login link that brings the buyer back to the current page afterwards */
+const keMasuk = () => "../auth/login.html?kembali=" + encodeURIComponent(halamanIni() + location.search);
 
 /* Muat katalog dan sesi. Galat jaringan/server dilempar sebagai Error berisi pesan siap tampil. */
 async function muatData() {
@@ -24,7 +29,11 @@ async function muatData() {
       location.replace("../auth/login.html");
       throw new Error("Silakan masuk dulu.");
     }
-    /* katalog terbuka untuk pengunjung tanpa akun */
+    /* katalog terbuka untuk pengunjung tanpa akun; halaman akun/pesanan minta masuk dulu */
+    if (!HALAMAN_TAMU.includes(halamanIni())) {
+      location.replace(keMasuk());
+      throw new Error("Silakan masuk dulu.");
+    }
     db.akun = { id: null, nama: "Pengunjung", role: peran, email: "", telepon: "", alamat: "", avatar: "" };
     db.pesanan = []; db.keranjang = [];
     return;
@@ -135,7 +144,8 @@ function gambarSidebar() {
   if (!side) return;
   const berkas = location.pathname.split("/").pop() || "index.html";
   const akun = db.akun || { nama: "Memuat…", role: peran };
-  const tautanProfil = (html) => `<a class="profil" href="akun.html" title="Akun saya">${html}</a>`;
+  const tamu = db.akun && db.akun.id == null;
+  const tautanProfil = (html) => `<a class="profil" href="${tamu ? keMasuk() : "akun.html"}" title="${tamu ? "Masuk atau daftar" : "Akun saya"}">${html}</a>`;
   const utama = MENU_UTAMA[peran];
   const lain = utama ? MENU[peran].flatMap(([, item]) => item).filter(([, , href]) => !utama.includes(href)) : [];
   /* peran di <body>: pembeli mendapat bar atas bergaya toko di layar lebar */
@@ -153,8 +163,10 @@ ${lain.length ? `<button type="button" class="lainnya${lain.some(([, , href]) =>
 <div class="lembar" id="lembarLainnya" hidden><span class="navjudul">Menu lainnya</span>${lain.map(([ikon, label, href]) =>
     `<a${href === berkas ? ' class="on" aria-current="page"' : ""} href="${href}"><span class="ikon" data-lucide="${ikon}"></span><span>${label}</span></a>`).join("")}</div>` : ""}</nav>
 ${cariCepat}
-<div class="me">${tautanProfil(`<div class="avatar">${avatarHTML(akun)}</div><div class="siapa"><b>${esc(akun.nama)}</b><span>${labelPeran(akun.role)}</span></div>`)}
-<a class="keluar" href="../auth/login.html" title="Keluar"><span class="ikon" data-lucide="log-out"></span><span class="lengkap">Keluar</span></a></div>`);
+<div class="me">${tautanProfil(`<div class="avatar">${avatarHTML(akun)}</div><div class="siapa"><b>${esc(akun.nama)}</b><span>${tamu ? "Belum masuk" : labelPeran(akun.role)}</span></div>`)}
+${tamu
+    ? `<a class="keluar" href="${keMasuk()}" title="Masuk"><span class="ikon" data-lucide="log-in"></span><span class="lengkap">Masuk</span></a>`
+    : `<a class="keluar" href="../auth/login.html" title="Keluar"><span class="ikon" data-lucide="log-out"></span><span class="lengkap">Keluar</span></a>`}</div>`);
   pasangLainnya();
   /* badge pesanan aktif milik akun ini (menu pembeli) */
   const jmlPesan = el("jmlPesan");

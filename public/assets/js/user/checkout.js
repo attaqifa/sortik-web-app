@@ -81,7 +81,7 @@ el("buat").onclick = async () => {
 
   if (!db.akun.id) {
     notif("Masuk dulu dengan akun Anda untuk membuat pesanan.");
-    location.href = "../auth/login.html";
+    location.href = keMasuk();
     return;
   }
 

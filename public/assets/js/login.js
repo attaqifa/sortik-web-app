@@ -18,6 +18,11 @@ api.get("/toko").then(({ data }) => {
 });
 
 const TUJUAN = { pembeli: "../user/index.html", staff: "../staff/index.html", admin: "../admin/index.html" };
+/* a buyer sent here from the guest catalog returns to that page; only a bare page
+   name inside user/ is accepted, so the parameter cannot redirect elsewhere */
+const kembali = new URLSearchParams(location.search).get("kembali") || "";
+const tujuanPembeli = /^[a-z]+\.html(\?[\w=&%.+-]*)?$/.test(kembali) ? "../user/" + kembali : TUJUAN.pembeli;
+if (kembali) document.querySelectorAll('a[href="daftar.html"], a[href="login.html"]').forEach((a) => { a.search = "?kembali=" + encodeURIComponent(kembali); });
 
 /* pesan galat inline di bawah form */
 const galat = (teks) => {
@@ -49,7 +54,7 @@ document.querySelectorAll("form").forEach((f) => {
         nama: data.nama.value.trim(), email: data.email.value.trim(), sandi: data.password.value,
       });
       if (error) return galat(error);
-      location.href = TUJUAN.pembeli;
+      location.href = tujuanPembeli;
       return;
     }
 
@@ -59,7 +64,7 @@ document.querySelectorAll("form").forEach((f) => {
     });
     if (error) return galat(error);
 
-    location.href = TUJUAN[hasil.user.role] || TUJUAN.pembeli;
+    location.href = hasil.user.role === "pembeli" ? tujuanPembeli : TUJUAN[hasil.user.role] || TUJUAN.pembeli;
   };
 });
 
