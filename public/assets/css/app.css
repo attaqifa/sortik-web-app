@@ -166,6 +166,7 @@ main > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
 .head h1 { font-size: var(--fs-9); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
 .head p { width: 100%; margin-top: 4px; font-size: var(--fs-5); color: var(--tinta-3); }
 .head > div p { width: auto; }
+.head h1 .tag { margin: 0 0 0 8px; vertical-align: middle; letter-spacing: 0; }
 .head .aksicepat { display: flex; flex-wrap: wrap; gap: 8px; }
 .head .aksicepat .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; font-size: var(--fs-4); color: var(--tinta-2); background: var(--kertas); border-color: var(--garis); }
 .head .aksicepat .btn:hover { color: var(--tinta); border-color: var(--bidang-kuat); background: var(--kertas); }
