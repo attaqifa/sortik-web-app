@@ -21,7 +21,7 @@ const item = (i) => {
 function render() {
   const kosong = !db.keranjang.length;
   isi("items", kosong
-    ? pesanKosong("shopping-cart", "Keranjang masih kosong — ayo golek barang e dulu.", ["cari.html", "Cari Produk"])
+    ? pesanKosong("shopping-cart", "Keranjang masih kosong. Yuk cari barangnya dulu.", ["cari.html", "Cari Produk"])
     : db.keranjang.map(item).join(""));
 
   const ong = state.cara === "antar" ? ongkir : 0;

@@ -1,4 +1,4 @@
-/* Akun — profil, foto, dan kata sandi. Dipakai pembeli, staff, dan admin
+/* Akun — profil dan foto. Dipakai pembeli, staff, dan admin
    (halaman akun.html di masing-masing folder; peran menentukan detail).
    Perubahan hanya menyangkut AKUN PRIBADI: nama/telepon/alamat disimpan lewat
    PATCH /saya, foto profil lewat POST /saya/avatar. */
@@ -60,23 +60,3 @@ el("a-simpan").onclick = async () => {
   notif("Profil tersimpan");
 };
 
-/* toggle sandi + catatan Caps Lock */
-document.querySelectorAll(".sandi").forEach((kotak) => {
-  const input = kotak.querySelector("input");
-  kotak.querySelector(".lihat").onclick = () => {
-    const terlihat = kotak.classList.toggle("terlihat");
-    input.type = terlihat ? "text" : "password";
-  };
-  const tanda = document.createElement("span");
-  tanda.className = "kaps";
-  tanda.textContent = "Caps Lock menyala";
-  tanda.hidden = true;
-  kotak.appendChild(tanda);
-  const cek = (e) => (tanda.hidden = !(e.getModifierState && e.getModifierState("CapsLock")));
-  input.addEventListener("keydown", cek);
-  input.addEventListener("keyup", cek);
-  input.addEventListener("blur", () => (tanda.hidden = true));
-});
-
-el("a-sandisimpan").onclick = () =>
-  notif("Kata sandi diatur oleh admin toko — hubungi admin untuk menggantinya.");

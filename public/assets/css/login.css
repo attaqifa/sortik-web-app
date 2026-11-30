@@ -149,6 +149,9 @@ h1, h2 { font-family: var(--judul); letter-spacing: -.02em; }
 .form .switch { margin-top: 18px; text-align: center; font-size: 15px; color: var(--tinta-3); }
 .switch a { color: var(--biru); font-weight: 600; text-decoration: none; }
 .switch a:hover { text-decoration: underline; }
+.lupa { margin-top: 12px; text-align: center; font-size: 14px; }
+.lupa a { color: var(--biru); font-weight: 600; text-decoration: none; }
+.lupa a:hover { text-decoration: underline; }
 
 /* kolom sandi */
 .sandi { position: relative; margin-bottom: 22px; }

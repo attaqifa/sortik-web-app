@@ -24,7 +24,7 @@ const ambilKartu = (o) => {
   const kasir = !o.lunas && o.bayar === "Bayar di kasir" ? " Bayar sekalian di kasir." : "";
   return o.status === "Siap"
     ? `<div class="ambilkartu siap"><span class="ikon" data-lucide="package-check"></span><div>
-        <b>Siap diambil — iki lo barang e!</b>
+        <b>Pesanan siap diambil</b>
         <span>Tunjukkan kode <b>${kodePesanan(o)}</b> di kasir ${esc(db.toko.nama)}.${kasir}</span></div></div>`
     : `<div class="ambilkartu"><span class="ikon" data-lucide="store"></span><div>
         <b>Ambil di kasir ${esc(db.toko.nama)}</b>
