@@ -5,21 +5,21 @@ el("hariIni").textContent = labelHariIni();
 
 const jalan = db.pesanan.filter(aktif);
 const belumBayar = jalan.filter((o) => !o.lunas);
-const tipis = db.produk.filter((p) => p.stok <= 5);
+/* same low-stock limit as the menu badge and the product filter: 3 units or fewer */
+const tipis = db.produk.filter((p) => p.stok <= 3).sort((a, b) => a.stok - b.stok);
 const terbaru = (daftar) => [...daftar].sort((a, b) => b.dibuat.localeCompare(a.dibuat)).slice(0, 5);
 
 isi("stats", [
-  ["package", "Barang terdaftar", db.produk.length],
-  ["triangle-alert", "Stok menipis", tipis.length],
   ["receipt", "Pesanan berjalan", jalan.length],
-  ["clock", "Belum dibayar", belumBayar.length]
+  ["clock", "Belum dibayar", belumBayar.length],
+  ["triangle-alert", "Stok menipis/habis", tipis.length]
 ].map(([ikon, label, nilai]) => `<div><span class="ikon" data-lucide="${ikon}"></span><b>${nilai}</b><span>${label}</span></div>`).join(""));
 
-/* Perlu Tindakan: pintasan sesuai jumlah */
+/* to-do shortcuts, shown only when their count is above zero */
 const itemTindakan = [
   ["clipboard-check", "Pesanan menunggu dikonfirmasi", jalan.filter((o) => o.status === "Menunggu").length, "pesanan.html?status=Menunggu"],
   ["credit-card", "Pesanan belum dibayar", belumBayar.length, "pesanan.html?status=belum"],
-  ["triangle-alert", "Stok habis — lengkapi di Kelola Barang", db.produk.filter((p) => p.stok < 1).length, "produk.html"]
+  ["triangle-alert", "Stok habis — lengkapi di bawah", db.produk.filter((p) => p.stok < 1).length, "#tipis"]
 ];
 const darurat = itemTindakan.filter(([, , n]) => n > 0);
 isi("tindakan", darurat.length
@@ -35,13 +35,14 @@ const kartuPesanan = (o) => {
     ${tagStatus(o.status)}
   </a>`;
 };
-isi("tindak", jalan.length ? terbaru(jalan).map(kartuPesanan).join("") : pesanKosong("receipt", "Tidak ada pesanan yang menunggu ditindak."));
+/* latest running orders under the shortcuts; the shortcut card already says "all clear" */
+isi("tindak", terbaru(jalan).map(kartuPesanan).join(""));
 
 isi("tipis", tipis.length ? tipis.map((p) => `<a class="row" href="produk.html?id=${p.id}">
   <div class="thumb">${fotoHTML(p)}</div>
   <div><b>${esc(p.nama)}</b><span>${esc(kat(p))} · Rak ${esc(labelRak(p.rak))} · ${rp(p.harga)}</span></div>
   <em class="${p.stok ? "wait" : "done"}">stok ${p.stok}</em>
-</a>`).join("") : pesanKosong("package", "Semua stok di atas 5 unit."));
+</a>`).join("") : pesanKosong("package", "Semua stok di atas 3 unit."));
 
 const hitung = {};
 db.produk.forEach((p) => {
