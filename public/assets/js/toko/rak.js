@@ -70,11 +70,11 @@ function gambar() {
     <label>Luas <input type="number" id="lebarLantai" value="${L.lebar}" min="${lebarMin(L)}" max="200" ${atur ? "" : "disabled"}> ×
     <input type="number" id="tinggiLantai" value="${L.tinggi}" min="${tinggiMin(L)}" max="200" ${atur ? "" : "disabled"}> kotak</label>
     <label>Pintu masuk <select id="sisiPintu" ${atur ? "" : "disabled"}>${["bawah", "atas", "kiri", "kanan"].map((s) =>
-    `<option${L.pintu.sisi === s ? " selected" : ""}>${s}</option>`).join("")}</select></label>
-    <span class="petunjuk">Pintu juga bisa digeser langsung di tepi papan.</span>`);
+    `<option${L.pintu.sisi === s ? " selected" : ""}>${s}</option>`).join("")}</select></label>`);
+  /* floor settings only matter while editing */
+  el("lantaiPanel").hidden = !atur;
 
-  isi("info", `${db.produk.length} barang · ${L.daftar.length} rak & ${(L.area || []).length} blok di ${esc(L.nama)} · ${db.rak.lantai.length} lantai · zoom ${Math.round(zum * 100)}%.
-    ${atur ? "Tarik rak/blok untuk menatanya; klik untuk mengaturnya." : "Mode lihat — klik rak untuk melihat isinya."}`);
+  isi("info", `${db.produk.length} barang · ${L.daftar.length} rak & ${(L.area || []).length} blok di ${esc(L.nama)}${atur ? "" : " · klik rak untuk melihat isinya"}`);
 
   el("modeAtur").textContent = atur ? "✏ Mode atur" : "👁 Mode lihat";
   el("modeAtur").classList.toggle("on", atur);
@@ -96,7 +96,7 @@ function gambar() {
       <input type="text" data-namaarea value="${esc(a.nama)}" maxlength="24" list="contohBlok"
         placeholder="mis. Bagian kasir, Lift, Tembok"></label>
       <datalist id="contohBlok">${CONTOH_BLOK.map((n) => `<option value="${n}">`).join("")}</datalist>
-      <p class="petunjuk">Rak tidak boleh ditaruh menimpa blok ini. Nama boleh dikosongkan — bloknya tetap terlihat sebagai halangan.</p>`);
+`);
     return;
   }
 
@@ -380,9 +380,7 @@ function idBlokBaru(L) {
 el("modeAtur").onclick = () => {
   atur = !atur;
   gambar();
-  notif(atur
-    ? "Mode atur: rak bisa digeser, luas & pintu lantai bisa diubah."
-    : "Mode lihat: denah beku — rak hanya bisa diklik untuk dilihat.");
+  notif(atur ? "Mode atur aktif." : "Mode lihat aktif — denah dikunci.");
 };
 
 /* ---------- zoom ----------
@@ -464,7 +462,8 @@ el("lantaiTab").addEventListener("click", async (e) => {
     sel = ""; selArea = "";
     if (!await simpan("rak")) { pulihkanDenah(); return; }
     gambar();
-    notif(`${L.nama} ditambahkan — atur luasnya, letakkan pintu, lalu susun raknya.`);
+    el("lantaiPanel").open = true;
+    notif(`${L.nama} ditambahkan.`);
   }
 });
 

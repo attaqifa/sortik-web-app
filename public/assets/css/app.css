@@ -482,8 +482,19 @@ span.prak:hover { background: var(--sorot); border-color: var(--garis); }
 .lantai-set input, .lantai-set select { padding: 6px 9px; font-size: var(--fs-3); border-radius: var(--r-xs); }
 .lantai-set input[type="text"] { width: 150px; }
 .lantai-set input[type="number"] { width: 66px; }
-.lantai-set .petunjuk { margin: 0; }
 .lantai-set input:disabled, .lantai-set select:disabled { opacity: .55; }
+
+/* folded helpers under the floor tabs: "Pengaturan lantai" + "Cara pakai" */
+.rakbantu { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; }
+.rakbantu details[open] { flex-basis: 100%; }
+.rakbantu summary { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-3); font-weight: 600; color: var(--tinta-3); list-style: none; cursor: pointer; }
+.rakbantu summary::-webkit-details-marker { display: none; }
+.rakbantu summary::before { content: "▸"; font-size: .9em; transition: transform var(--cepat); }
+.rakbantu details[open] > summary::before { transform: rotate(90deg); }
+.rakbantu summary:hover { color: var(--tinta); }
+.rakbantu .lantai-set { margin-top: 8px; }
+.carapakai ul { margin: 8px 0 0; padding-left: 18px; font-size: var(--fs-3); line-height: 1.6; color: var(--tinta-3); }
+.carapakai kbd { padding: 1px 5px; font-family: var(--mono); font-size: .9em; background: var(--sorot); border: 1px solid var(--garis); border-radius: var(--r-xs); }
 
 /* input nama blok di panel pilihan */
 .barisnama { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: var(--fs-4); font-weight: 600; color: var(--tinta-2); }
