@@ -15,23 +15,11 @@
 
   <main>
     <header class="head">
-      <div>
-        <span class="kodelabel" id="hariIni"></span>
-        <h1>Selamat bertugas, <span id="nama"></span></h1>
-      </div>
-      <div class="aksicepat">
-        <a class="btn" href="pengaturan.html"><span class="ikon" data-lucide="settings"></span>Pengaturan</a>
-        <a class="btn" href="keuangan.html"><span class="ikon" data-lucide="wallet"></span>Keuangan</a>
-        <a class="btn utama" href="pesanan.html"><span class="ikon" data-lucide="clipboard-check"></span>Kelola pesanan</a>
-      </div>
+      <h1>Beranda <small id="hariIni"></small></h1>
     </header>
 
-    <section class="stats" id="stats"></section>
-
-    <section class="card">
-      <h2>Perlu Tindakan</h2>
-      <div class="tindakanlist" id="tindakan"></div>
-    </section>
+    <!-- stat cards are the to-do shortcuts (admin/beranda.js) -->
+    <nav class="stats" id="stats" aria-label="Pintasan tugas"></nav>
 
     <!-- ringkasan bulanan: diisi assets/js/admin/beranda.js -->
     <section class="card">

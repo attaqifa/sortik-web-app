@@ -166,14 +166,8 @@ main > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
 .head h1 { font-size: var(--fs-9); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
 .head p { width: 100%; margin-top: 4px; font-size: var(--fs-5); color: var(--tinta-3); }
 .head > div p { width: auto; }
+.head h1 small { margin-left: 10px; font-family: var(--mono); font-size: var(--fs-3); font-weight: 600; letter-spacing: .04em; color: var(--tinta-4); }
 .head h1 .tag { margin: 0 0 0 8px; vertical-align: middle; letter-spacing: 0; }
-.head .aksicepat { display: flex; flex-wrap: wrap; gap: 8px; }
-.head .aksicepat .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; font-size: var(--fs-4); color: var(--tinta-2); background: var(--kertas); border-color: var(--garis); }
-.head .aksicepat .btn:hover { color: var(--tinta); border-color: var(--bidang-kuat); background: var(--kertas); }
-.head .aksicepat .btn.utama { color: #fff; background: var(--biru-navy); border-color: var(--biru-navy); }
-.head .aksicepat .btn.utama:hover { background: var(--biru-tua); }
-/* label mikro bergaya kode (mis. tanggal, peran) */
-.kodelabel { display: block; margin-bottom: 4px; font-family: var(--mono); font-size: var(--fs-1); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-4); }
 
 /* ---------- kartu & statistik terpisah ---------- */
 .card { background: var(--kertas); border: 1px solid var(--garis); border-radius: var(--r); margin-top: 20px; padding: 20px 22px 12px; }
@@ -189,13 +183,16 @@ main > * { max-width: 1180px; margin-left: auto; margin-right: auto; }
 
 /* statistik: tile rata kiri — label di atas, angka besar, ikon di pojok */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px; }
-.stats div { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; text-align: left; background: var(--kertas); border: 1px solid var(--garis); border-radius: var(--r); transition: border-color var(--cepat); }
-.stats div:hover { border-color: var(--bidang-kuat); }
+.stats > div, .stats > a { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; text-align: left; background: var(--kertas); border: 1px solid var(--garis); border-radius: var(--r); transition: border-color var(--cepat); }
+.stats > div:hover, .stats > a:hover { border-color: var(--bidang-kuat); }
+/* clickable stat cards double as shortcuts (staff home) */
+.stats > a { color: inherit; text-decoration: none; }
+.stats > a:focus-visible { outline: 2px solid var(--aksen-tua); outline-offset: 2px; }
 .stats b { order: 2; display: block; font-family: var(--judul); font-size: var(--fs-9); font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .stats b.kecil { font-size: var(--fs-8); line-height: 1.6; }
 .stats .ikon { position: absolute; top: 15px; right: 16px; width: 18px; height: 18px; color: var(--redup); }
 .stats span:not(.ikon) { order: 1; padding-right: 26px; font-size: var(--fs-3); font-weight: 500; color: var(--tinta-3); }
-@media (max-width: 600px) { .stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .stats > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 /* ---------- baris data & status ---------- */
 .row { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 14px; padding: 14px 8px; margin: 0 -8px; border-top: 1px solid var(--garis-halus); border-radius: var(--r-s); transition: background var(--cepat); }
@@ -684,14 +681,6 @@ a.pcard:focus-visible { outline: 2px solid var(--biru); }
 .aksipesan .primary { width: auto; margin-top: 0; min-width: 170px; padding: 12px 20px; }
 .aksipesan .btn { padding: 12px 16px; font-size: var(--fs-4); }
 
-/* ---------- kartu Perlu Tindakan ---------- */
-.tindakanlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
-.tindakanitem { display: flex; align-items: center; gap: 10px; padding: 12px 14px; color: inherit; text-decoration: none; background: var(--biru-muda); border: 1px solid var(--biru-garis); border-radius: var(--r); transition: background var(--cepat), border-color var(--cepat); }
-.tindakanitem:hover { background: var(--biru-hover); border-color: var(--biru-garis-kuat); }
-.tindakanitem .ikon { width: 18px; height: 18px; flex: none; color: var(--biru); }
-.tindakanitem b { min-width: 26px; font-size: var(--fs-6); text-align: center; color: var(--biru-tua); }
-.tindakanitem span { flex: 1; min-width: 0; font-size: var(--fs-4); font-weight: 600; color: var(--tinta-2); }
-.tindakanitem i { font-style: normal; font-weight: 700; color: var(--biru); }
 
 /* ---------- dialog konfirmasi ---------- */
 .konfirmasi { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 24px; background: rgba(17, 24, 39, .55); animation: gelap .16s ease; }
@@ -1169,13 +1158,6 @@ body:has(.herocari) .caribar { display: none !important; }
 .steps li::before { font-family: var(--mono); font-size: var(--fs-2); }
 .langkah i.on { background: var(--biru-navy); }
 
-/* Perlu Tindakan: angka oranye, kertas tenang */
-.tindakanitem { background: var(--kertas); border-color: var(--garis); }
-.tindakanitem:hover { background: var(--sorot); border-color: var(--aksen-garis); }
-.tindakanitem .ikon { color: var(--tinta-4); }
-.tindakanitem b { min-width: 30px; font-family: var(--judul); font-size: var(--fs-8); color: var(--aksen-tua); }
-.tindakanitem i { color: var(--tinta-4); transition: transform var(--cepat); }
-.tindakanitem:hover i { transform: translateX(3px); color: var(--aksen-tua); }
 
 /* kartu pengambilan */
 .ambilkartu { background: var(--sorot); border-color: var(--garis); }
@@ -1230,7 +1212,6 @@ input[type="file"]::file-selector-button:hover { background: var(--abu-isi); bor
   .side nav a .badge { color: #fff; }
   .hero { padding: 22px 20px; }
   .heroBanner { min-height: 0; }
-  .head .aksicepat { width: 100%; }
   /* chip kategori di Cari: satu baris yang bisa digeser */
   .cari .chips { flex-wrap: nowrap; margin: 0 -22px; padding: 0 22px 4px; overflow-x: auto; scrollbar-width: none; }
   .cari .chips::-webkit-scrollbar { display: none; }

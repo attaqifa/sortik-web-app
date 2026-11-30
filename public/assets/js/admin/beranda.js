@@ -1,6 +1,5 @@
 /* Beranda admin — ringkasan penjualan dan pengawasan data toko. */
 
-el("nama").textContent = db.akun.nama.split(" ")[0];
 el("hariIni").textContent = labelHariIni();
 
 const lunas = db.pesanan.filter(uangMasuk);
@@ -8,33 +7,20 @@ const berjalan = db.pesanan.filter((o) => !batal(o));
 const belum = db.pesanan.filter((o) => !o.lunas && !batal(o));
 const nilaiSemua = berjalan.reduce((n, o) => n + nilaiPesanan(o), 0);
 const pendapatan = lunas.reduce((n, o) => n + nilaiPesanan(o), 0);
-const menipis = (p) => p.stok > 0 && p.stok <= 3;
 
-/* kartu angka kunci: bulan ini, yang menunggu, dan yang perlu perhatian */
 const kunciBulan = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}`;
 const pendapatanBulanIni = lunas.filter((o) => tanggalBayar(o).startsWith(kunciBulan)).reduce((n, o) => n + nilaiPesanan(o), 0);
 
+/* each count appears once, as a card that opens the matching page or list;
+   low stock uses the same limit as the menu badge: 3 units or fewer (incl. sold out) */
 isi("stats", [
-  ["trending-up", "Pendapatan bulan ini", rp(pendapatanBulanIni), true],
-  ["clipboard-check", "Pesanan menunggu", nTunggu()],
-  ["triangle-alert", "Stok menipis (≤ 3)", db.produk.filter(menipis).length],
-  ["user-round", "Pengguna aktif", db.pengguna.filter((u) => u.status === "aktif").length],
-  ["package", "Barang terdaftar", db.produk.length]
-].map(([ikon, label, nilai, kecil]) =>
-  `<div><span class="ikon" data-lucide="${ikon}"></span><b${kecil ? ' class="kecil"' : ""}>${nilai}</b><span>${label}</span></div>`).join(""));
-
-/* Perlu Tindakan: pintasan sesuai jumlah */
-const itemTindakan = [
-  ["clipboard-check", "Pesanan menunggu dikonfirmasi", db.pesanan.filter((o) => o.status === "Menunggu" && !batal(o)).length, "pesanan.html?status=Menunggu"],
-  ["credit-card", "Pesanan belum dibayar", belum.length, "pesanan.html?status=belum"],
-  ["triangle-alert", "Stok menipis (≤ 3) — lengkapi di Kelola Barang", db.produk.filter(menipis).length, "produk.html"],
-  ["triangle-alert", "Stok habis — lengkapi di Kelola Barang", db.produk.filter((p) => p.stok < 1).length, "produk.html"]
-];
-const darurat = itemTindakan.filter(([, , n]) => n > 0);
-isi("tindakan", darurat.length
-  ? darurat.map(([ikon, label, n, href]) =>
-    `<a class="tindakanitem" href="${href}"><span class="ikon" data-lucide="${ikon}"></span><b>${n}</b><span>${label}</span><i>›</i></a>`).join("")
-  : `<p class="kosong"><span class="ikon" data-lucide="clipboard-check"></span>Semua beres — tidak ada yang perlu ditindak.</p>`);
+  ["trending-up", "Pendapatan bulan ini", rp(pendapatanBulanIni), "keuangan.html", true],
+  ["clipboard-check", "Menunggu konfirmasi", nTunggu(), "pesanan.html?status=Menunggu"],
+  ["clock", "Belum dibayar", belum.length, "#belum"],
+  ["triangle-alert", "Stok menipis/habis", db.produk.filter((p) => p.stok <= 3).length, "produk.html"],
+  ["user-round", "Pengguna aktif", db.pengguna.filter((u) => u.status === "aktif").length, "pengguna.html"]
+].map(([ikon, label, nilai, href, kecil]) =>
+  `<a href="${href}"><span class="ikon" data-lucide="${ikon}"></span><b${kecil ? ' class="kecil"' : ""}>${nilai}</b><span>${label}</span></a>`).join(""));
 
 /* rak tersibuk satu bulan */
 function rakSibuk(b) {
