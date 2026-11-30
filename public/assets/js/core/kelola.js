@@ -94,7 +94,8 @@ ${chips ? `<div class="chips" id="${wadah}-saring"></div>` : ""}
     isi(`${wadah}-judul`, x ? `Ubah ${nama} · ${kode}${String(x.id).padStart(3, "0")}` : `Tambah ${nama}`);
     isi(`${wadah}-form`, kolom.map(medan).join("") +
       `<div class="btns full"><button class="primary" type="submit">Simpan</button>
-      <button class="btn" type="button" data-batal>Batal</button></div>`);
+      <button class="btn" type="button" data-batal>Batal</button>
+      ${x ? `<button class="btn danger kanan" type="button" data-hapus>Hapus ${nama.toLowerCase()}</button>` : ""}</div>`);
     kolom.forEach(([f, , jenis]) => {
       if (jenis === "foto") {
         foto[f] = (x && x[f]) || "";
@@ -154,8 +155,8 @@ ${chips ? `<div class="chips" id="${wadah}-saring"></div>` : ""}
     gambar();
   }
 
-  async function hapus(i) {
-    const x = tampil[i];
+  /* delete lives inside the edit form only, so a stray click in the list can't trigger it */
+  async function hapus(x) {
     const yakin = await konfirmasi(
       `Hapus ${nama.toLowerCase()} ini?`,
       `"${x[kolom[0][0]]}" akan dihapus permanen dari daftar ${nama.toLowerCase()}. Tindakan ini tidak bisa dibatalkan.`
@@ -178,7 +179,6 @@ ${chips ? `<div class="chips" id="${wadah}-saring"></div>` : ""}
     isi(`${wadah}-list`, tampil.length ? tampil.map((x, i) => `<div class="row">${baris(x, i)}
   <div class="btns">
     <button class="btn" type="button" data-ubah="${i}">Ubah</button>
-    <button class="btn danger" type="button" data-hapus="${i}">Hapus</button>
   </div>
 </div>`).join("") : pesanKosong("search-x", `Belum ada ${nama.toLowerCase()} yang cocok — ubah kata kunci atau tambah baru.`));
   }
@@ -213,7 +213,7 @@ ${chips ? `<div class="chips" id="${wadah}-saring"></div>` : ""}
       return;
     }
     if (b.dataset.ubah != null) return buka(tampil[+b.dataset.ubah]);
-    if (b.dataset.hapus != null) return hapus(+b.dataset.hapus);
+    if (b.dataset.hapus != null && ubah) return hapus(ubah);
     if (b.dataset.tambah != null) return buka();
     if (b.dataset.batal != null) el(`${wadah}-blok`).hidden = true;
   });

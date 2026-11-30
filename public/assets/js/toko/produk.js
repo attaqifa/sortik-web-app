@@ -32,11 +32,11 @@ kelola({
 
   cari: (p) => `${p.nama} ${kat(p)} ${p.rak}`,
   urut: (a, b) => a.nama.localeCompare(b.nama),
+  /* low stock is shown by colouring the stock figure itself, not by an extra badge */
   baris: (p) => `<div class="thumb">${p.diskon ? `<span class="ptanda">−${p.diskon}%</span>` : ""}${fotoHTML(p)}</div>
-  <div><b>${esc(p.nama)}</b><span>${esc(kat(p))} · ${rp(hargaJual(p))}${p.diskon ? ` <s>${rp(p.harga)}</s>` : ""} · stok ${p.stok} · rak ${esc(p.rak)}</span>
-    <div class="rowinfo">${p.stok < 1
-      ? `<span class="tag habis">Stok habis</span>`
-      : p.stok <= 3 ? `<span class="tag menipis">Stok menipis</span>` : ""}</div></div>`
+  <div><b>${esc(p.nama)}</b><span>${esc(kat(p))} · ${rp(hargaJual(p))}${p.diskon ? ` <s>${rp(p.harga)}</s>` : ""} · ${p.stok < 1
+      ? `<i class="stokangka habis">stok habis</i>`
+      : p.stok <= 3 ? `<i class="stokangka tipis">stok ${p.stok}</i>` : `stok ${p.stok}`} · rak ${esc(p.rak)}</span></div>`
 });
 
 /* kategori barang — id = slug nama (dibuat server), ganti nama tidak memutus barang */
