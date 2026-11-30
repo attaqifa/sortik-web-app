@@ -20,9 +20,9 @@ function gambarStats() {
   const keluar = totalKeluar();
   const laba = totalPendapatan() - keluar;
   isi("stats", `
-    <div><span class="ikon" data-lucide="trending-up"></span><b class="hijau">${rp(totalPendapatan())}</b><span>Pendapatan (pesanan lunas)</span></div>
-    <div><span class="ikon" data-lucide="clock"></span><b>${rp(totalPiutang())}</b><span>Piutang (belum lunas)</span></div>
-    <div><span class="ikon" data-lucide="trending-down"></span><b>${rp(keluar)}</b><span>Pengeluaran tercatat</span></div>
+    <div><span class="ikon" data-lucide="trending-up"></span><b class="hijau">${rp(totalPendapatan())}</b><span>Pendapatan <button class="infoi" type="button" data-info="Dari pesanan yang sudah lunas." aria-label="Info: Dari pesanan yang sudah lunas.">i</button></span></div>
+    <div><span class="ikon" data-lucide="clock"></span><b>${rp(totalPiutang())}</b><span>Piutang <button class="infoi" type="button" data-info="Pesanan yang belum lunas." aria-label="Info: Pesanan yang belum lunas.">i</button></span></div>
+    <div><span class="ikon" data-lucide="trending-down"></span><b>${rp(keluar)}</b><span>Pengeluaran</span></div>
     <div><span class="ikon" data-lucide="wallet"></span><b class="${laba < 0 ? "merah" : "hijau"}">${rp(laba)}</b><span>Laba bersih</span></div>`);
 }
 
@@ -42,7 +42,11 @@ function ringkasanBulanan() {
 }
 
 function gambarGrafik() {
-  const dataBulan = ringkasanBulanan();
+  /* skip leading empty months so a new store does not see a row of flat bars */
+  const semua = ringkasanBulanan();
+  const awal = semua.findIndex((b) => b.p || b.k);
+  if (awal < 0) return isi("grafik", pesanKosong("chart-column", "Belum ada pendapatan atau pengeluaran."));
+  const dataBulan = semua.slice(awal);
   const maks = Math.max(1, ...dataBulan.map((b) => Math.max(b.p, b.k)));
   isi("grafik", dataBulan.map((b) => `<div class="kolom">
     <div class="batang" title="${b.label}: pendapatan ${rp(b.p)} · pengeluaran ${rp(b.k)}">

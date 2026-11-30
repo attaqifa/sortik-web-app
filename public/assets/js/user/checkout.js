@@ -32,9 +32,6 @@ function render() {
   el("bayarCard").hidden = kosong;
   el("antar").hidden = state.cara !== "antar";
 
-  const transfer = state.bayar === "Transfer ke admin";
-  el("transfer").hidden = !transfer;
-  el("kasir").hidden = transfer;
   el("buat").disabled = kosong || db.keranjang.some((i) => !(produkById(i.produk).stok > 0));
 }
 
@@ -43,7 +40,6 @@ isi("infoOngkir", rp(ongkir) + " dalam kota");
 el("wa").href = "https://wa.me/" + String(db.toko.wa || "").replace(/\D/g, "");
 el("wa").textContent = "+" + db.toko.wa;
 isi("toko", `${esc(db.toko.nama)} — ${esc(db.toko.alamat)}`);
-isi("kasirToko", `<li><b>Kasir ${esc(db.toko.nama)}</b><span>${esc(db.toko.alamat)}</span><span>${esc(db.toko.jam)}</span></li>`);
 
 /* alamat terisi dari profil akun */
 el("alamat").value = db.akun.alamat || "";

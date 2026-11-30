@@ -35,16 +35,11 @@ ${sorotan ? `<a class="heroBanner" href="produk.html?id=${sorotan.id}" title="Li
   <div class="heroTag"><span>${sorotan.diskon ? `Diskon ${sorotan.diskon}%` : "Pilihan toko"}</span><b>${esc(sorotan.nama)}</b><em>${rp(hargaJual(sorotan))}${sorotan.diskon ? ` <s>${rp(sorotan.harga)}</s>` : ""}</em></div>
 </a>` : ""}`);
 
-/* ---------- pengunjung: tiga langkah belanja + ajakan buat akun gratis ---------- */
+/* ---------- pengunjung: ajakan buat akun gratis ---------- */
 el("tamuWrap").hidden = !tamu;
-if (tamu) isi("tamuWrap", `<ol class="langkah" aria-label="Cara belanja">
-    <li><span class="titik"><span class="ikon" data-lucide="search"></span></span><b>Cari barang</b></li>
-    <li><span class="titik"><span class="ikon" data-lucide="map-pin"></span></span><b>Lihat raknya</b></li>
-    <li><span class="titik"><span class="ikon" data-lucide="shopping-bag"></span></span><b>Pesan &amp; ambil</b></li>
-  </ol>
-  <div class="ajak">
-    <b>Mau pesan dari HP?</b>
-    <p>Cukup nama, email, dan kata sandi.</p>
+if (tamu) isi("tamuWrap", `<div class="ajak">
+    <div><b>Mau pesan dari HP?</b>
+    <p>Cukup nama, email, dan kata sandi.</p></div>
     <div class="aksi">
       <a class="btn primary" href="../auth/daftar.html?kembali=index.html">Daftar gratis</a>
       <a class="btn" href="${keMasuk()}">Masuk</a>
