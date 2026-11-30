@@ -60,8 +60,10 @@ const rincian = (o) => {
         <img src="${urlGambar(o.bukti)}" alt="Bukti transfer ${kodePesanan(o)}">
       </button>
       <p class="note">Bukti sudah diunggah${o.buktiPada ? " pada " + tglID(o.buktiPada.slice(0, 10)) : ""} — tinggal menunggu konfirmasi staff.</p>`
-      : `<p class="note">Belum ada bukti transfer. Unggah foto/screenshot bukti transfer agar pesanan bisa dikonfirmasi.</p>
-        ${db.toko.qris ? `<button class="btn" type="button" id="lihatQris"><span class="ikon" data-lucide="qr-code"></span>Bayar pakai QRIS</button>` : ""}`}
+      : `<p class="note">Bayar <b>${rp(o.total)}</b> lewat QRIS atau transfer, lalu unggah foto bukti bayarnya di sini.</p>
+        ${db.toko.qris ? `<div class="qris"><img src="${urlGambar(db.toko.qris)}" alt="QRIS ${esc(db.toko.nama)}">
+          <p><b>Scan QRIS</b>Bayar dari aplikasi bank atau e-wallet apa pun. Ketik nominal sesuai total.</p></div>` : ""}
+        <ul class="rek">${(db.toko.rekening || []).map((r) => `<li><b>${esc(r.bank)}</b><span>${esc(r.nomor)}</span><span>a.n. ${esc(r.atasNama)}</span></li>`).join("")}</ul>`}
     ${o.lunas || batal(o) ? "" : `<div class="unggah">
       <input type="file" id="buktiFile" accept="image/*" aria-label="Pilih foto bukti transfer">
       <button class="primary garis" id="kirimBukti" type="button">${o.bukti ? "Ganti Bukti Transfer" : "Unggah Bukti Transfer"}</button>
@@ -113,8 +115,6 @@ function buka(id) {
   tandaiBaris();
   if (!lebar.matches) el("detail").scrollIntoView();
 
-  const qris = el("lihatQris");
-  if (qris) qris.onclick = () => lihatGambar(urlGambar(db.toko.qris), "QRIS " + db.toko.nama);
 
   const kirim = el("kirimBukti");
   if (kirim) kirim.onclick = async () => {
@@ -223,6 +223,11 @@ if (masuk) {
   const o = pesananku().find((x) => x.id === masuk);
   if (o) {
     buka(masuk);
-    if (saring.get("baru")) notif(`Pesanan ${kodePesanan(o)} dibuat — unggah bukti bila transfer`);
+    if (saring.get("baru")) {
+      const bukti = document.querySelector(".bukti-blok");
+      notif(bukti ? `Pesanan ${kodePesanan(o)} dibuat — selesaikan pembayaran di bawah` : `Pesanan ${kodePesanan(o)} dibuat`);
+      /* new transfer order: jump straight to the payment + proof upload block */
+      if (bukti) bukti.scrollIntoView({ block: "start" });
+    }
   }
 }

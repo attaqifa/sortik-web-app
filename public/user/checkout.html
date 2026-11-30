@@ -32,7 +32,7 @@
         </section>
 
         <!-- cara pengambilan + pembayaran -->
-        <section class="card checkout-atas">
+        <section class="card checkout-atas" id="bayarCard">
           <h2>Pengambilan &amp; Pembayaran</h2>
 
           <label class="lbl">Cara Pengambilan</label>
@@ -49,20 +49,17 @@
 
           <label class="lbl">Metode Pembayaran</label>
           <div class="opt">
-            <label><input type="radio" name="bayar" value="Transfer ke admin" checked> <span class="ikon" data-lucide="credit-card"></span> <span>Transfer ke Admin<em>Transfer bank atau QRIS, lalu unggah bukti setelah pesanan dibuat</em></span></label>
-            <label><input type="radio" name="bayar" value="Bayar di kasir"> <span class="ikon" data-lucide="store"></span> <span>Bayar di Kasir<em>Bayar langsung di toko</em></span></label>
+            <label><input type="radio" name="bayar" value="Bayar di kasir" checked> <span class="ikon" data-lucide="store"></span> <span>Bayar di Kasir<em>Bayar di toko saat barang diambil</em></span></label>
+            <label><input type="radio" name="bayar" value="Transfer ke admin"> <span class="ikon" data-lucide="qr-code"></span> <span>Bayar Sekarang<em>QRIS atau transfer bank</em></span></label>
           </div>
 
           <!-- satu yang tampil, sesuai metode (checkout.js) -->
-          <div id="transfer">
-            <p class="note">Transfer ke rekening admin, lalu buka halaman <a href="pesan.html"><b>Pesanan Saya</b></a> untuk mengunggah foto
-              bukti transfer agar pesanan dikonfirmasi. Butuh bantuan?
-              <a id="wa" target="_blank" rel="noopener"></a>.</p>
-            <div class="qris" id="qris" hidden></div>
-            <ul class="rek" id="rek"></ul>
+          <div id="transfer" hidden>
+            <p class="note">Setelah pesanan dibuat, Anda langsung diarahkan ke halaman pembayaran untuk mengunggah bukti.
+              Butuh bantuan? <a id="wa" target="_blank" rel="noopener"></a>.</p>
           </div>
-          <div id="kasir" hidden>
-            <p class="note">Bayar langsung di kasir — sebutkan kode pesanan Anda saat membayar.</p>
+          <div id="kasir">
+            <p class="note">Bayar di kasir saat barang diambil — sebutkan kode pesanan Anda.</p>
             <ul class="rek" id="kasirToko"></ul>
           </div>
 
