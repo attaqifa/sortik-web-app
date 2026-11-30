@@ -14,7 +14,7 @@ const db = {
 const IKON_KATEGORI = [
   ["smartphone", "Smartphone"], ["laptop", "Laptop"], ["washing-machine", "Mesin cuci"],
   ["watch", "Jam / Wearable"], ["headphones", "Audio / Headphone"], ["speaker", "Speaker"],
-  ["tv", "Televisi"], ["camera", "Kamera"], ["gamepad-2", "Game"], ["printer", "Printer"],
+  ["tv", "Televisi"], ["camera", "Kamera"], ["gamepad-2", "Game"], ["printer", "Printer"], ["plug", "Aksesoris"],
   ["refrigerator", "Kulkas"], ["fan", "Kipas"], ["tag", "Lainnya"]
 ];
 

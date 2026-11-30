@@ -20,7 +20,8 @@ INSERT INTO kategori (id, nama, lucide, urutan) VALUES
   ('audio', 'Audio / Headphone', 'headphones', 2),
   ('tv', 'Televisi', 'tv', 3),
   ('game', 'Game', 'gamepad-2', 4),
-  ('kamera', 'Kamera', 'camera', 5);
+  ('kamera', 'Kamera', 'camera', 5),
+  ('aksesoris', 'Aksesoris', 'plug', 6);
 
 INSERT INTO lantai (id, nama, lebar, tinggi, pintu_sisi, pintu_pos, urutan) VALUES (1, 'Lantai 1', 24, 18, 'bawah', 10, 0);
 INSERT INTO rak (kode, lantai_id, x, y, w, h) VALUES
@@ -44,7 +45,7 @@ INSERT INTO produk (id, nama, kategori_id, harga, diskon, stok, rak_kode, deskri
   (7, 'Smart TV 43" 4K', 'tv', 4500000, 0, 5, 'B2', 'Resolusi 4K UHD, Android TV, HDR10.'),
   (8, 'Konsol Game Next-gen', 'game', 6200000, 0, 0, 'C1', 'SSD super cepat, ray tracing, dukungan 4K 120fps.'),
   (9, 'Kamera Mirrorless M50', 'kamera', 9750000, 0, 2, 'C2', 'Sensor APS-C 24MP, video 4K, layar sentuh putar.'),
-  (10, 'Powerbank 20000mAh', 'smartphone', 349000, 0, 30, 'A1', 'Output 22.5W, isi ulang 3 perangkat sekaligus.');
+  (10, 'Powerbank 20000mAh', 'aksesoris', 349000, 0, 30, 'A1', 'Output 22.5W, isi ulang 3 perangkat sekaligus.');
 SELECT setval(pg_get_serial_sequence('produk','id'), 10);
 
 INSERT INTO produk_foto (produk_id, berkas, utama, urutan) VALUES
