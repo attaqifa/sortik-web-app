@@ -66,8 +66,8 @@ function bersihkan_foto(array $kandidat): void
         if ($b === '' || preg_match('#^https?://#i', $b)) {
             continue;
         }
-        $pakai = db_satu('SELECT 1 FROM produk_foto WHERE berkas = ? UNION ALL SELECT 1 FROM toko WHERE logo = ?
-                          UNION ALL SELECT 1 FROM pengguna WHERE avatar = ?', [$b, $b, $b]);
+        $pakai = db_satu('SELECT 1 FROM produk_foto WHERE berkas = ? UNION ALL SELECT 1 FROM toko WHERE logo = ? OR qris = ?
+                          UNION ALL SELECT 1 FROM pengguna WHERE avatar = ?', [$b, $b, $b, $b]);
         if ($pakai === null) {
             hapus_berkas('foto', $b);
         }
@@ -358,7 +358,7 @@ function saya_avatar(): void
 }
 
 /* ---------- toko (admin) ---------- */
-/* PUT /api/toko  {nama, alamat, jam, wa, ongkir, logo, rekening:[{bank,nomor,atasNama}]} */
+/* PUT /api/toko  {nama, alamat, jam, wa, ongkir, logo, qris, rekening:[{bank,nomor,atasNama}]} */
 function toko_ubah(): void
 {
     wajib_peran('admin');
@@ -367,13 +367,14 @@ function toko_ubah(): void
     if (!is_array($rek) || count($rek) > 10) {
         throw new GalatHttp(400, 'Rekening maksimal 10.');
     }
-    $lama = (string) (db_satu("SELECT COALESCE(logo, '') AS logo FROM toko WHERE id = 1")['logo'] ?? '');
+    $lama = db_satu("SELECT COALESCE(logo, '') AS logo, COALESCE(qris, '') AS qris FROM toko WHERE id = 1") ?? [];
     $logo = foto_simpanan($in['logo'] ?? '');
-    transaksi(function () use ($in, $rek, $logo): void {
-        db_semua('UPDATE toko SET nama = ?, alamat = ?, jam = ?, wa = ?, ongkir = ?, logo = ? WHERE id = 1 RETURNING id',
+    $qris = foto_simpanan($in['qris'] ?? '');
+    transaksi(function () use ($in, $rek, $logo, $qris): void {
+        db_semua('UPDATE toko SET nama = ?, alamat = ?, jam = ?, wa = ?, ongkir = ?, logo = ?, qris = ? WHERE id = 1 RETURNING id',
             [teks_wajib($in, 'nama', 'Nama toko', 100), teks_opsi($in, 'alamat', 'Alamat', 300), teks_opsi($in, 'jam', 'Jam buka', 100),
              preg_replace('/\D/', '', (string) ($in['wa'] ?? '')), angka_rentang($in, 'ongkir', 'Ongkir', 0, 10000000),
-             $logo === '' ? null : $logo]);
+             $logo === '' ? null : $logo, $qris === '' ? null : $qris]);
         db_semua('DELETE FROM rekening RETURNING id');
         foreach ($rek as $r) {
             $r = is_array($r) ? $r : [];
@@ -381,7 +382,7 @@ function toko_ubah(): void
                 [teks_wajib($r, 'bank', 'Nama bank', 60), teks_opsi($r, 'nomor', 'Nomor rekening', 40), teks_opsi($r, 'atasNama', 'Atas nama', 100)]);
         }
     });
-    bersihkan_foto([$lama]);
+    bersihkan_foto([(string) ($lama['logo'] ?? ''), (string) ($lama['qris'] ?? '')]);
     toko_baca();
 }
 

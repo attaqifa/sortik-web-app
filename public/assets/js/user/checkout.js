@@ -41,6 +41,11 @@ isi("infoOngkir", rp(ongkir) + " dalam kota");
 el("wa").href = "https://wa.me/" + String(db.toko.wa || "").replace(/\D/g, "");
 el("wa").textContent = "+" + db.toko.wa;
 isi("toko", `${esc(db.toko.nama)} — ${esc(db.toko.alamat)}`);
+if (db.toko.qris) {
+  el("qris").hidden = false;
+  isi("qris", `<img src="${urlGambar(db.toko.qris)}" alt="QRIS ${esc(db.toko.nama)}">
+    <p><b>Scan QRIS</b>Bayar dari aplikasi bank atau e-wallet apa pun. Ketik nominal sesuai total pesanan.</p>`);
+}
 isi("rek", db.toko.rekening.map((r) => `<li><b>${esc(r.bank)}</b><span>${esc(r.nomor)}</span><span>a.n. ${esc(r.atasNama)}</span></li>`).join(""));
 isi("kasirToko", `<li><b>Kasir ${esc(db.toko.nama)}</b><span>${esc(db.toko.alamat)}</span><span>${esc(db.toko.jam)}</span></li>`);
 

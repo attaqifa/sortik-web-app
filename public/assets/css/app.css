@@ -650,6 +650,15 @@ a.pcard:focus-visible { outline: 2px solid var(--biru); }
 .beli-aksi .primary { display: inline-flex; flex: 1 1 170px; align-items: center; justify-content: center; gap: 8px; min-width: 0; margin-top: 0; white-space: nowrap; }
 .beli-aksi .ikon { width: 18px; height: 18px; flex: none; }
 .beli .pendek { display: none; }
+.tanyawa { display: inline-flex; align-items: center; align-self: center; gap: 6px; margin-top: 12px; font-size: var(--fs-3); font-weight: 600; color: var(--ok); }
+.tanyawa .ikon { width: 16px; height: 16px; }
+
+/* QRIS toko di checkout */
+.qris { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 12px; padding: 12px; background: var(--kertas); border: 1px solid var(--garis); border-radius: var(--r); }
+.qris img { width: 180px; max-width: 100%; height: auto; background: #fff; border-radius: var(--r-s); }
+.qris p { flex: 1 1 180px; font-size: var(--fs-3); color: var(--tinta-2); }
+.qris b { display: block; margin-bottom: 2px; font-size: var(--fs-5); color: var(--tinta); }
+.pratinjau-qris img { object-fit: contain; background: #fff; }
 
 .qty { display: flex; align-items: center; gap: 6px; }
 /* tombol 32px; ::after menambah area sentuh jadi 40px tanpa mengubah tata letak */

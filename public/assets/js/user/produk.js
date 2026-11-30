@@ -53,6 +53,9 @@ function gambar(p) {
       <button class="primary" id="keranjang" type="button"${habis ? " disabled" : ""}>${habis ? "Stok Habis" : `<span class="ikon" data-lucide="shopping-cart"></span><span class="lengkap">Tambah ke Keranjang</span><span class="pendek">Keranjang</span>`}</button>
       <button class="primary garis" id="beli" type="button"${habis ? " disabled" : ""}>Beli Sekarang</button>
     </div>
+    ${db.toko.wa ? `<a class="tanyawa" target="_blank" rel="noopener" href="https://wa.me/${String(db.toko.wa).replace(/\D/g, "")}?text=${encodeURIComponent(
+      `Halo ${db.toko.nama}, saya mau tanya ${habis ? "kapan stok" : "stok"} ${p.nama} (PRD-${String(p.id).padStart(3, "0")})${p.rak ? ` di rak ${p.rak}` : ""}${habis ? " ada lagi?" : ", masih ada?"}`)}">
+      <span class="ikon" data-lucide="message-circle"></span>Tanya stok via WhatsApp</a>` : ""}
   </div>`);
 
   let n = 1;

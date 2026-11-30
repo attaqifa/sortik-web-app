@@ -50,6 +50,39 @@ el("t-logoHapus").onclick = async () => {
   isi("t-info", "Logo dihapus — kembali ke logo SORTIK.");
 };
 
+/* static QRIS: kept large enough to scan from a phone screen */
+const pratinjauQris = () => isi("qrisPratinjau", t.qris
+  ? `<img src="${urlGambar(t.qris)}" alt="QRIS toko">`
+  : `<span class="ikon" data-lucide="qr-code"></span>Belum ada QRIS`);
+pratinjauQris();
+
+el("t-qris").onchange = async () => {
+  const berkas = el("t-qris").files[0];
+  if (!berkas) return;
+  try {
+    const form = new FormData();
+    form.append("berkas", dataUrlKeBlob(await bacaGambar(berkas, 1000)), "qris.jpg");
+    const u = await api.unggah("/berkas/foto", form);
+    if (u.error) return isi("t-info", "⚠ " + esc(u.error));
+    if (!await kirimToko({ qris: u.data.url })) return;
+    pratinjauQris();
+    gambarIkon();
+    isi("t-info", "✓ QRIS tersimpan — tampil di checkout pembeli.");
+    notif("QRIS toko diperbarui.");
+  } catch {
+    isi("t-info", "⚠ Gagal membaca gambar — coba berkas lain.");
+  }
+};
+
+el("t-qrisHapus").onclick = async () => {
+  if (!t.qris) return;
+  if (!await kirimToko({ qris: "" })) return;
+  el("t-qris").value = "";
+  pratinjauQris();
+  gambarIkon();
+  isi("t-info", "QRIS dihapus — checkout hanya menampilkan rekening.");
+};
+
 el("t-simpan").onclick = async () => {
   const ok = await kirimToko({
     nama: el("t-nama").value.trim() || t.nama,

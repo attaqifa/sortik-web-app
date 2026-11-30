@@ -24,7 +24,8 @@ CREATE TABLE login_gagal (                           -- pembatas percobaan di se
 CREATE TABLE toko (                                  -- satu baris saja
   id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
   nama TEXT NOT NULL, alamat TEXT NOT NULL, jam TEXT NOT NULL,
-  wa TEXT NOT NULL, ongkir INT NOT NULL CHECK (ongkir >= 0), logo TEXT
+  wa TEXT NOT NULL, ongkir INT NOT NULL CHECK (ongkir >= 0), logo TEXT,
+  qris TEXT                                           -- static QRIS image shown at checkout
 );
 CREATE TABLE rekening (
   id SERIAL PRIMARY KEY, bank TEXT NOT NULL, nomor TEXT NOT NULL, atas_nama TEXT NOT NULL
