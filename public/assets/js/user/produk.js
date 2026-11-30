@@ -29,18 +29,21 @@ function gambar(p) {
     isi("galeri", `<div class="galeri-utama">${ikonCadangan(p)}</div>`);
   }
 
-  isi("info", `<span class="kodeproduk">PRD-${String(p.id).padStart(3, "0")}</span>
-  <h2>${esc(p.nama)}</h2>
+  /* where to find it in the store — the first thing a buyer needs after the name */
+  const arah = p.rak ? petunjukRak(p.rak) : "";
+  isi("info", `<h2>${esc(p.nama)}</h2>
+  ${p.rak ? `<a class="lokasi" href="#letakWrap"><span class="ikon" data-lucide="map-pin"></span>
+    <span><b>Iki lo barang e!</b> Rak ${esc(labelRak(p.rak))}${arah ? ` — ${arah}` : ""}</span></a>` : ""}
   <b class="harga">${rp(hargaJual(p))}${p.diskon ? `<s class="hargalama">${rp(p.harga)}</s>` : ""}</b>
 
   <div class="chipstat">
     <span class="stok${habis ? " habis" : tipis ? " menipis" : ""}"><span class="ikon" data-lucide="${habis ? "triangle-alert" : tipis ? "triangle-alert" : "package"}"></span>${habis ? "Stok habis" : tipis ? `Stok menipis — ${p.stok} unit` : `Stok ${p.stok} unit`}</span>
     ${p.diskon ? `<span class="promo"><span class="ikon" data-lucide="tag"></span>Diskon ${p.diskon}% — hemat ${rp(p.harga - hargaJual(p))}</span>` : ""}
-    <a href="#letakWrap" title="Lihat letak rak di denah toko"><span class="ikon" data-lucide="map-pin"></span>Rak ${esc(labelRak(p.rak))}</a>
     <a href="cari.html?kat=${encodeURIComponent(p.kategori)}" title="Lihat kategori ini"><span class="ikon" data-lucide="layout-grid"></span>${esc(kat(p))}</a>
   </div>
 
   <p class="desc">${esc(p.deskripsi || "Belum ada deskripsi produk.")}</p>
+  <span class="kodeproduk">Kode PRD-${String(p.id).padStart(3, "0")}</span>
 
   <div class="beli">
     <div class="beli-atas">
@@ -94,17 +97,20 @@ function letak(p) {
     h.n++;
   });
   const banyakLantai = db.rak.lantai.length > 1;
-  const arah = petunjukRak(p.rak);
-  isi("letakKet", `<b>Iki lo barang e!</b> Cari rak <mark class="rakmini"><i aria-hidden="true"></i>${esc(p.rak)}</mark>
-    yang ditandai biru${banyakLantai ? ` di <b>${esc(db.rak.lantai[lantai].nama)}</b>` : ""}${arah ? `. Dari pintu masuk (garis hijau), raknya <b>${arah}</b>.` : " — garis hijau adalah pintu masuk."}
+  isi("letakKet", `Rak <mark class="rakmini"><i aria-hidden="true"></i>${esc(p.rak)}</mark> ditandai di denah${banyakLantai ? ` ${esc(db.rak.lantai[lantai].nama)}` : ""}. Garis hijau adalah pintu masuk.
     <a href="cari.html?rak=${encodeURIComponent(p.rak)}">Barang lain di rak ini</a>`);
-  denahToko("letak", jumlah, { klik: false, aktif: p.rak, piksel: 16 });
+  /* cell size fits the card width so phones never scroll the map sideways */
+  const lebar = el("letak").clientWidth || 600;
+  const piksel = Math.max(8, Math.min(16, Math.floor((lebar - 2) / (lantaiIni().lebar || 24))));
+  denahToko("letak", jumlah, { klik: false, aktif: p.rak, piksel });
 }
 
 if (p.id) {
   document.title = p.nama + " — SORTIK";
   isi("remah", `<a href="index.html">Beranda</a><span>/</span><a href="cari.html?kat=${encodeURIComponent(p.kategori)}">${esc(kat(p))}</a><span>/</span><b>${esc(p.nama)}</b>`);
   gambar(p);
+  let jedaUkur;
+  addEventListener("resize", () => { clearTimeout(jedaUkur); jedaUkur = setTimeout(() => letak(p), 150); });
 } else {
   isi("remah", `<a href="index.html">Beranda</a><span>/</span><b>Produk tidak ditemukan</b>`);
   el("serupaWrap").hidden = true;

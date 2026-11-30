@@ -7,10 +7,29 @@ const state = {
   urut: ""
 };
 
+/* everyday words buyers type → any word in the same group counts as a match */
+const SINONIM = [
+  ["hp", "hape", "handphone", "ponsel", "smartphone"],
+  ["laptop", "notebook"],
+  ["headset", "headphone", "earphone", "earbuds", "tws"],
+  ["tv", "televisi"],
+  ["powerbank", "power bank"],
+  ["charger", "cas", "casan", "adaptor"],
+  ["kamera", "camera"],
+  ["game", "konsol"]
+];
+const bentukKata = (w) => (SINONIM.find((g) => g.includes(w)) || [w]);
+
+/* every typed word must appear (or one of its synonyms) in name, category, shelf or description */
+const cocok = (p, kataKata) => {
+  const teks = `${p.nama} ${kat(p)} rak ${p.rak} ${p.deskripsi || ""}`.toLowerCase();
+  return kataKata.every((w) => bentukKata(w).some((b) => teks.includes(b)));
+};
+
 function render() {
-  const kata = state.q.trim().toLowerCase();
+  const kataKata = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const hasil = db.produk.filter((p) =>
-    `${p.nama} ${kat(p)} rak ${p.rak}`.toLowerCase().includes(kata) &&
+    cocok(p, kataKata) &&
     /* kat = "promo" → khusus barang yang sedang diskon */
     (!state.kat || (state.kat === "promo" ? p.diskon > 0 : p.kategori === state.kat)) &&
     (!state.rak || p.rak === state.rak)
@@ -23,7 +42,7 @@ function render() {
     : hasil;
 
   isi("hasil", `${hasil.length} dari ${db.produk.length} produk${state.rak ? ` di rak ${esc(labelRak(state.rak))}` : ""}`);
-  isi("produk", daftar.length ? daftar.map(kartu).join("") : pesanKosong("search-x", "Waduh, barang e durung ketemu. Coba kata kunci, kategori, atau rak lain.", ["index.html", "Kembali ke Beranda"]));
+  isi("produk", daftar.length ? daftar.map(kartu).join("") : kosong());
 
   /* baris filter aktif: ✕ melepas satu, Reset semua */
   const nameKat = state.kat === "promo" ? "Sedang Diskon"
@@ -49,6 +68,16 @@ function render() {
   const lebarKolom = el("denah").clientWidth || 440;
   const piksel = Math.max(12, Math.min(22, Math.floor((lebarKolom - 2) / (lantaiIni().lebar || 24))));
   denahToko("denah", jumlah, { aktif: state.rak, piksel, tab: true });
+}
+
+/* nothing found: ask the shop on WhatsApp, or drop every filter */
+function kosong() {
+  const wa = String(db.toko.wa || "").replace(/\D/g, "");
+  const tanya = wa && state.q.trim()
+    ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(`Halo, ada ${state.q.trim()}?`)}"><span class="ikon" data-lucide="message-circle"></span> Tanya via WhatsApp</a>`
+    : "";
+  return `<p class="kosong"><span class="ikon" data-lucide="search-x"></span>Barang belum ketemu. Coba kata lain atau tanya toko.
+    ${tanya}<a class="btn" href="cari.html">Lihat semua barang</a></p>`;
 }
 
 /* denah yang baru dibuka / layar berubah ukuran → gambar ulang dengan petak yang pas */

@@ -349,7 +349,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--biru); outline-
 /* papan "belum ada data" */
 .kosong { display: flex; flex-direction: column; align-items: center; gap: 6px; grid-column: 1 / -1; margin: 0; padding: 30px 24px; text-align: center; color: var(--tinta-3); background: var(--sorot); border: 1px dashed var(--bidang); border-radius: var(--r); }
 .kosong .ikon { width: 34px; height: 34px; margin-bottom: 2px; color: var(--redup); }
-.kosong .btn { margin-top: 6px; }
+.kosong .btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+.kosong .btn .ikon { width: 16px; height: 16px; margin: 0; color: inherit; }
 
 /* ---------- kategori ---------- */
 /* ubin kategori = petak denah kecil: kertas berpetak, ikon tinta */
@@ -619,6 +620,10 @@ a.pcard:focus-visible { outline: 2px solid var(--biru); }
 .galeri-thumb .foto-cadangan { width: 18px; height: 18px; color: var(--redup); }
 
 .produk-info h2 { margin-top: 4px; font-size: var(--fs-8); line-height: 1.35; }
+/* shelf location right under the name: tinted block, tap = jump to the map */
+.lokasi { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; padding: 10px 12px; font-size: var(--fs-4); line-height: 1.5; color: var(--biru-tua); background: var(--biru-muda); border-radius: var(--r-s); text-decoration: none; transition: background var(--cepat); }
+.lokasi:hover { background: var(--biru-hover); }
+.lokasi .ikon { width: 18px; height: 18px; flex: none; margin-top: 2px; }
 .produk-info .harga { display: block; margin-top: 8px; font-size: var(--fs-9); font-weight: 700; color: var(--biru-tua); font-variant-numeric: tabular-nums; }
 
 /* chip stok / rak / kategori (rak & kategori = tautan Cari) */
@@ -635,8 +640,8 @@ a.pcard:focus-visible { outline: 2px solid var(--biru); }
 .produk-info .desc { margin-top: 14px; font-size: var(--fs-5); line-height: 1.65; color: var(--tinta-2); }
 
 /* spesifikasi bergaris */
-/* kode produk kecil di atas nama — untuk ditanyakan ke kasir/WA */
-.kodeproduk { display: block; font-size: var(--fs-2); font-weight: 600; letter-spacing: .6px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+/* kode produk kecil di bawah deskripsi — untuk ditanyakan ke kasir/WA */
+.kodeproduk { display: block; margin-top: 8px; font-size: var(--fs-2); font-weight: 600; letter-spacing: .6px; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
 
 /* kotak beli; menempel di bawah di layar sempit */
 .beli { display: flex; flex-direction: column; margin-top: 18px; padding: 14px 16px; background: var(--sorot); border: 1px solid var(--garis); border-radius: var(--r); }

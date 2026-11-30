@@ -20,7 +20,7 @@ isi("hero", `<div class="heroTeks">
   <p>${tamu ? "" : `Halo, <b>${esc(db.akun.nama.split(" ")[0])}</b>! `}${tamu ? "Ketik nama barangnya. Harga, stok, dan raknya langsung muncul." : "Mau cari apa hari ini?"}</p>
   <form class="herocari" action="cari.html" method="get" role="search">
     <span class="ikon" data-lucide="search"></span>
-    <input type="search" name="q" placeholder="Cari charger, kabel, lampu…" aria-label="Cari barang" autocomplete="off">
+    <input type="search" name="q" placeholder="Cari HP, laptop, earphone…" aria-label="Cari barang" autocomplete="off">
     <button type="submit">Cari</button>
   </form>
   <div class="herosaran">
