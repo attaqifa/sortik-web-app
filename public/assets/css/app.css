@@ -616,11 +616,8 @@ a.pcard:focus-visible { outline: 2px solid var(--biru); }
 .remah a:hover { color: var(--biru-tua); text-decoration: underline; }
 .remah b { color: var(--tinta-2); font-weight: 600; }
 
-/* dua kolom: galeri + info; info melekat di layar lebar */
+/* dua kolom: galeri + info */
 .detail { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 26px; padding-bottom: 18px; }
-@media (min-width: 861px) {
-  .detail .produk-info { position: sticky; top: 14px; align-self: start; }
-}
 
 /* galeri: foto utama + thumbnail */
 .galeri { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
@@ -635,10 +632,6 @@ a.pcard:focus-visible { outline: 2px solid var(--biru); }
 .galeri-thumb .foto-cadangan { width: 18px; height: 18px; color: var(--redup); }
 
 .produk-info h2 { margin-top: 4px; font-size: var(--fs-8); line-height: 1.35; }
-/* shelf location right under the name: tinted block, tap = jump to the map */
-.lokasi { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; padding: 10px 12px; font-size: var(--fs-4); line-height: 1.5; color: var(--biru-tua); background: var(--biru-muda); border-radius: var(--r-s); text-decoration: none; transition: background var(--cepat); }
-.lokasi:hover { background: var(--biru-hover); }
-.lokasi .ikon { width: 18px; height: 18px; flex: none; margin-top: 2px; }
 .produk-info .harga { display: block; margin-top: 8px; font-size: var(--fs-9); font-weight: 700; color: var(--biru-tua); font-variant-numeric: tabular-nums; }
 
 /* chip stok / rak / kategori (rak & kategori = tautan Cari) */
@@ -1262,6 +1255,12 @@ input[type="file"]::file-selector-button:hover { background: var(--abu-isi); bor
   body[data-peran="pembeli"] .side nav a.on::before { left: 11px; right: 11px; top: auto; bottom: -11px; width: auto; height: 2px; border-radius: 2px 2px 0 0; }
   body[data-peran="pembeli"] .caribar { display: block; flex: 1; max-width: 420px; margin-left: auto; }
   body[data-peran="pembeli"] .me { flex: none; margin: 0; padding: 0 0 0 18px; border-top: 0; border-left: 1px solid var(--garis); }
+  /* pages without the quick search (Cari, Beranda) still keep the account at the right edge */
+  body[data-peran="pembeli"] .side nav + .me,
+  body[data-peran="pembeli"]:has(.herocari) .me { margin-left: auto; }
+  /* long shop names shorten instead of pushing the account off-screen */
+  body[data-peran="pembeli"] .logo { min-width: 0; }
+  body[data-peran="pembeli"] .side nav { flex: none; }
   body[data-peran="pembeli"] .me .siapa span { display: none; }
   body[data-peran="pembeli"] .me .avatar { width: 32px; height: 32px; }
   body[data-peran="pembeli"] .me .keluar .lengkap { display: none; }
@@ -1272,6 +1271,11 @@ input[type="file"]::file-selector-button:hover { background: var(--abu-isi); bor
   body[data-peran="pembeli"] .side nav .pendek { display: inline; }
   body[data-peran="pembeli"] .logo .namatoko i { display: none; }
   body[data-peran="pembeli"] .me .siapa { display: none; }
+}
+/* too narrow for a usable quick search next to the menu: the Cari tab covers it */
+@media (min-width: 861px) and (max-width: 1140px) {
+  body[data-peran="pembeli"] .caribar { display: none; }
+  body[data-peran="pembeli"] .me { margin-left: auto; }
 }
 
 /* ---------- cari: hasil di kiri, denah menempel di kanan ---------- */

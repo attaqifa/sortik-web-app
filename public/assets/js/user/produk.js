@@ -29,11 +29,7 @@ function gambar(p) {
     isi("galeri", `<div class="galeri-utama">${ikonCadangan(p)}</div>`);
   }
 
-  /* where to find it in the store — the first thing a buyer needs after the name */
-  const arah = p.rak ? petunjukRak(p.rak) : "";
   isi("info", `<h2>${esc(p.nama)}</h2>
-  ${p.rak ? `<a class="lokasi" href="#letakWrap"><span class="ikon" data-lucide="map-pin"></span>
-    <span><b>Ada di rak ${esc(labelRak(p.rak))}</b>${arah ? ` — ${arah}` : ""}</span></a>` : ""}
   <b class="harga">${rp(hargaJual(p))}${p.diskon ? `<s class="hargalama">${rp(p.harga)}</s>` : ""}</b>
 
   <div class="chipstat">
