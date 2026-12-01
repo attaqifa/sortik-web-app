@@ -20,8 +20,8 @@ function gambarStats() {
   const keluar = totalKeluar();
   const laba = totalPendapatan() - keluar;
   isi("stats", `
-    <div><span class="ikon" data-lucide="trending-up"></span><b class="hijau">${rp(totalPendapatan())}</b><span>Pendapatan <button class="infoi" type="button" data-info="Dari pesanan yang sudah lunas." aria-label="Info: Dari pesanan yang sudah lunas.">i</button></span></div>
-    <div><span class="ikon" data-lucide="clock"></span><b>${rp(totalPiutang())}</b><span>Piutang <button class="infoi" type="button" data-info="Pesanan yang belum lunas." aria-label="Info: Pesanan yang belum lunas.">i</button></span></div>
+    <div><span class="ikon" data-lucide="trending-up"></span><b class="hijau">${rp(totalPendapatan())}</b><span>Pendapatan</span></div>
+    <div><span class="ikon" data-lucide="clock"></span><b>${rp(totalPiutang())}</b><span>Piutang</span></div>
     <div><span class="ikon" data-lucide="trending-down"></span><b>${rp(keluar)}</b><span>Pengeluaran</span></div>
     <div><span class="ikon" data-lucide="wallet"></span><b class="${laba < 0 ? "merah" : "hijau"}">${rp(laba)}</b><span>Laba bersih</span></div>`);
 }
