@@ -6,6 +6,9 @@ CREATE TABLE pengguna (
   nama        TEXT NOT NULL,
   email       TEXT NOT NULL,
   sandi_hash  TEXT NOT NULL,
+  reset_token_hash TEXT,
+  reset_expires_at TIMESTAMPTZ,
+  password_version INT NOT NULL DEFAULT 0,
   role        TEXT NOT NULL CHECK (role IN ('pembeli','staff','admin')),
   status      TEXT NOT NULL DEFAULT 'aktif' CHECK (status IN ('aktif','nonaktif')),
   telepon     TEXT NOT NULL DEFAULT '',
@@ -14,6 +17,7 @@ CREATE TABLE pengguna (
   dibuat      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX pengguna_email_uq ON pengguna (lower(email));
+CREATE UNIQUE INDEX pengguna_reset_token_uq ON pengguna (reset_token_hash) WHERE reset_token_hash IS NOT NULL;
 
 CREATE TABLE login_gagal (                           -- pembatas percobaan di server
   kunci   TEXT PRIMARY KEY,                          -- email + IP

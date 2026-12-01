@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/jpeg" href="../assets/img/SortikLogo.jpeg">
+  <title>Atur ulang kata sandi — SORTIK</title>
+  <link rel="stylesheet" href="../assets/css/login.css">
+</head>
+<body>
+<main class="wrap recovery">
+  <aside class="promo">
+    <div class="brand">
+      <p class="recovery-brand">SORTIK</p>
+    </div>
+  </aside>
+  <section class="form" aria-labelledby="recovery-title">
+    <h1 id="recovery-title">Atur ulang kata sandi</h1>
+    <p id="password-hint">Gunakan minimal 8 karakter.</p>
+    <form id="reset-password" method="post" action="#" hidden>
+      <label for="new-password">Kata sandi baru</label>
+      <input type="password" id="new-password" name="password" required minlength="8" maxlength="200" autocomplete="new-password" aria-describedby="password-hint">
+      <label for="confirm-password">Ulangi kata sandi baru</label>
+      <input type="password" id="confirm-password" name="confirmation" required minlength="8" maxlength="200" autocomplete="new-password">
+      <button type="submit">Simpan kata sandi baru</button>
+    </form>
+    <p class="galat recovery-message" id="recovery-error" role="alert" hidden></p>
+    <p class="recovery-status recovery-message" id="recovery-status" role="status" tabindex="-1" hidden></p>
+    <p class="lupa" id="request-new-link" hidden><a href="lupa-sandi.html">Minta tautan baru</a></p>
+    <p class="lupa"><a href="login.html">Kembali ke halaman masuk</a></p>
+  </section>
+</main>
+<script src="../assets/js/core/api.js"></script>
+<script src="../assets/js/password-reset.js"></script>
+</body>
+</html>

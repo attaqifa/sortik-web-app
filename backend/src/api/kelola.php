@@ -305,10 +305,13 @@ function pengguna_ubah(string $id): void
     if (db_satu('SELECT 1 FROM pengguna WHERE lower(email) = ? AND id <> ?', [$d['email'], $id]) !== null) {
         throw new GalatHttp(409, 'Email sudah dipakai akun lain.');
     }
-    $u = db_satu('UPDATE pengguna SET nama = ?, email = ?, role = ?, status = ? WHERE id = ? RETURNING ' . BARIS_PENGGUNA,
-        [$d['nama'], $d['email'], $d['role'], $d['status'], $id]);
-    if ($d['sandi'] !== '') {
-        db_semua('UPDATE pengguna SET sandi_hash = ? WHERE id = ? RETURNING id', [password_hash($d['sandi'], PASSWORD_ARGON2ID), $id]);
+    $passwordHash = $d['sandi'] === '' ? null : password_hash($d['sandi'], PASSWORD_ARGON2ID);
+    $u = db_satu('UPDATE pengguna SET nama = ?, email = ?, role = ?, status = ?,
+                  sandi_hash = COALESCE(?, sandi_hash), reset_token_hash = NULL, reset_expires_at = NULL
+                  WHERE id = ? RETURNING ' . BARIS_PENGGUNA,
+        [$d['nama'], $d['email'], $d['role'], $d['status'], $passwordHash, $id]);
+    if ($u === null) {
+        throw new GalatHttp(404, 'Pengguna tidak ditemukan.');
     }
     kirim_json(pengguna_tampil($u));
 }

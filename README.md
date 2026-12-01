@@ -122,6 +122,13 @@ Untuk membuka aplikasi ke internet, isi `TUNNEL_TOKEN` dan `PROXY_TEPERCAYA=1` d
 `docker compose up -d`. Jangan isi data contoh pada instalasi yang dapat diakses publik; buat akun admin
 sendiri dan hapus akun contoh.
 
+### Reset kata sandi lewat email
+
+Untuk database yang sudah ada, jalankan migrasi `backend/db/migrasi/2026-12-01-lupa-sandi.sql` sebelum memperbarui aplikasi.
+Isi `RESET_APP_URL` dengan alamat publik HTTPS aplikasi, `RESET_EMAIL_FROM` dengan pengirim dari domain terverifikasi di Resend,
+dan `RESEND_API_KEY` dengan kunci pengiriman. Fitur ini menggunakan ekstensi PHP `curl` yang sudah ada di image Docker.
+Nonaktifkan pelacakan klik untuk domain pengirim agar tautan reset dikirim langsung.
+
 ### Akun awal
 
 Dibuat oleh `seed.sql`. Kata sandi semua akun: `Sortik#2026`.

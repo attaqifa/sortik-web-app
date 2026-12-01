@@ -6,6 +6,7 @@ declare(strict_types=1);
 require __DIR__ . '/../src/http.php';
 require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/auth.php';
+require __DIR__ . '/../src/password-reset.php';
 require __DIR__ . '/../src/api/toko.php';
 require __DIR__ . '/../src/api/katalog.php';
 require __DIR__ . '/../src/api/keranjang.php';
@@ -23,6 +24,8 @@ $rute = [
     ['GET',  '#^/kesehatan$#', 'kesehatan'],
     ['GET',  '#^/toko$#',      'toko_baca'],
     ['POST', '#^/masuk$#',     'masuk'],
+    ['POST', '#^/lupa-sandi$#', 'request_password_reset'],
+    ['POST', '#^/atur-sandi$#', 'reset_password'],
     ['POST', '#^/daftar$#',    'daftar'],
     ['POST', '#^/keluar$#',    'keluar'],
     ['GET',  '#^/saya$#',      'saya'],

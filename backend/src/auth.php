@@ -119,8 +119,9 @@ function pengguna_saat_ini(): ?array
     if ($id === null) {
         return null;
     }
-    $u = db_satu('SELECT id, nama, email, role, status, telepon, alamat, avatar FROM pengguna WHERE id = ?', [$id]);
-    if ($u === null || $u['status'] !== 'aktif') {
+    $u = db_satu('SELECT id, nama, email, role, status, telepon, alamat, avatar, password_version FROM pengguna WHERE id = ?', [$id]);
+    if ($u === null || $u['status'] !== 'aktif'
+        || (int) $u['password_version'] !== ($_SESSION['password_version'] ?? 0)) {
         akhiri_sesi();
         return null;
     }
@@ -244,7 +245,7 @@ function masuk(): void
         throw new GalatHttp(429, "Terlalu banyak percobaan salah — coba lagi dalam {$jeda} detik.");
     }
 
-    $u = db_satu('SELECT id, nama, email, sandi_hash, role, status, telepon, alamat, avatar
+    $u = db_satu('SELECT id, nama, email, sandi_hash, role, status, telepon, alamat, avatar, password_version
                   FROM pengguna WHERE lower(email) = lower(?)', [$email]);
     /* email tak dikenal dan sandi salah dijawab sama, dengan waktu yang mirip */
     $hash = $u['sandi_hash'] ?? password_hash('dummy', PASSWORD_ARGON2ID);
@@ -263,12 +264,13 @@ function masuk(): void
 
     bersih_gagal($kunci);
     if (password_needs_rehash($u['sandi_hash'], PASSWORD_ARGON2ID)) {
-        db_semua('UPDATE pengguna SET sandi_hash = ? WHERE id = ? RETURNING id',
-            [password_hash($sandi, PASSWORD_ARGON2ID), $u['id']]);
+        db_semua('UPDATE pengguna SET sandi_hash = ? WHERE id = ? AND sandi_hash = ? RETURNING id',
+            [password_hash($sandi, PASSWORD_ARGON2ID), $u['id'], $u['sandi_hash']]);
     }
     mulai_sesi();
     session_regenerate_id(true);
     $_SESSION['uid'] = (int) $u['id'];
+    $_SESSION['password_version'] = (int) $u['password_version'];
     kirim_json(['user' => pengguna_publik($u)]);
 }
 

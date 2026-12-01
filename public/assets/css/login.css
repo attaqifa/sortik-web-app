@@ -153,6 +153,28 @@ h1, h2 { font-family: var(--judul); letter-spacing: -.02em; }
 .lupa a { color: var(--biru); font-weight: 600; text-decoration: none; }
 .lupa a:hover { text-decoration: underline; }
 
+.recovery .recovery-brand {
+  margin: 0;
+  color: #fff;
+  font: 800 26px/1.2 var(--judul);
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+.recovery h1 { font-size: 30px; }
+.recovery .form > .lupa { margin-block: 16px 0; }
+.recovery .form .recovery-message { margin: 14px auto 0; line-height: 1.5; }
+.recovery .form .galat { color: #b0261b; }
+.recovery .recovery-status {
+  padding: 12px 14px;
+  color: var(--biru-navy);
+  background: var(--biru-muda);
+  border: 1px solid var(--biru-garis);
+  border-radius: 8px;
+}
+.recovery button:disabled { opacity: .7; cursor: wait; }
+.recovery :is(a, button, .recovery-status):focus-visible { outline: 2px solid var(--biru); outline-offset: 3px; }
+
 /* kolom sandi */
 .sandi { position: relative; margin-bottom: 22px; }
 .sandi input { margin-bottom: 0; padding-right: 52px; }
@@ -174,6 +196,7 @@ h1, h2 { font-family: var(--judul); letter-spacing: -.02em; }
     flex: none;
     padding: 32px 24px; }
   .form { padding: 32px 22px 40px; height: auto; }
+  .recovery .form { justify-content: flex-start; }
   /* HP: panel kiri diringkas agar form langsung terlihat */
   .promo { gap: 18px; padding: 24px 22px; }
   .promo footer, .hero p { display: none; }

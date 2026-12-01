@@ -15,13 +15,6 @@ api.get("/toko").then(({ data }) => {
     co.textContent = "with SORTIK";
     h1.append(co);
   });
-  /* forgot password: the shop resets it, so point buyers to its WhatsApp */
-  const wa = String((data && data.wa) || "").replace(/\D/g, "");
-  const lupa = document.getElementById("lupaSandi");
-  if (wa && lupa) {
-    lupa.href = `https://wa.me/${wa}?text=${encodeURIComponent("Halo, saya lupa kata sandi akun SORTIK.")}`;
-    lupa.hidden = false;
-  }
 });
 
 const TUJUAN = { pembeli: "../user/index.html", staff: "../staff/index.html", admin: "../admin/index.html" };

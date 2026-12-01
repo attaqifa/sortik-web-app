@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/jpeg" href="../assets/img/SortikLogo.jpeg">
+  <title>Lupa kata sandi — SORTIK</title>
+  <link rel="stylesheet" href="../assets/css/login.css">
+</head>
+<body>
+<main class="wrap recovery">
+  <aside class="promo">
+    <div class="brand">
+      <p class="recovery-brand">SORTIK</p>
+    </div>
+  </aside>
+  <section class="form" aria-labelledby="recovery-title">
+    <h1 id="recovery-title">Lupa kata sandi?</h1>
+    <p>Masukkan email akun Anda untuk menerima tautan reset.</p>
+    <form id="request-reset" method="post" action="#">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required maxlength="254" placeholder="nama@email.com" autocomplete="email">
+      <button type="submit">Kirim tautan reset</button>
+    </form>
+    <p class="galat recovery-message" id="recovery-error" role="alert" hidden></p>
+    <p class="recovery-status recovery-message" id="recovery-status" role="status" tabindex="-1" hidden></p>
+    <p class="lupa"><a href="login.html">Kembali ke halaman masuk</a></p>
+    <p class="lupa" id="recovery-help" hidden><a target="_blank" rel="noopener noreferrer">Hubungi toko via WhatsApp</a></p>
+  </section>
+</main>
+<script src="../assets/js/core/api.js"></script>
+<script src="../assets/js/password-reset.js"></script>
+</body>
+</html>
