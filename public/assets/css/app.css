@@ -1018,7 +1018,7 @@ body:has(.herocari) .caribar { display: none !important; }
   .side nav .lembar a .ikon { width: 18px; height: 18px; }
   .me { flex: none; margin: 0 0 0 auto; padding-top: 0; border-top: 0; gap: 8px; }
   .me .avatar { width: 30px; height: 30px; font-size: var(--fs-2); }
-  .me .siapa { max-width: 92px; }
+  .me .siapa { display: none; }
   .me .siapa span { display: none; }
   .me b { font-size: var(--fs-4); }
   .me .keluar .lengkap { display: none; }
