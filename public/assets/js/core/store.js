@@ -6,7 +6,13 @@ const FOLDER = { user: "pembeli", staff: "staff", admin: "admin" };
 const TUJUAN_PERAN = { pembeli: "../user/index.html", staff: "../staff/index.html", admin: "../admin/index.html" };
 const peran = FOLDER[(location.pathname.match(/\/(user|staff|admin)\//) || [])[1]] || "pembeli";
 /* pages a guest (no account) may open: browse, search, and product/shelf location */
-const HALAMAN_TAMU = ["index.html", "cari.html", "produk.html"];
+const HALAMAN_TAMU = ["index.html", "cari.html", "produk.html", "checkout.html", "pesan.html", "riwayat.html"];
+/* guest-visible pages that only show a "log in first" prompt instead of their content */
+const AJAKAN_MASUK = {
+  "checkout.html": "Masuk dulu untuk memakai keranjang.",
+  "pesan.html": "Masuk dulu untuk melihat pesanan Anda.",
+  "riwayat.html": "Masuk dulu untuk melihat riwayat.",
+};
 const halamanIni = () => location.pathname.split("/").pop() || "index.html";
 /* login link that brings the buyer back to the current page afterwards */
 const keMasuk = () => "../auth/login.html?kembali=" + encodeURIComponent(halamanIni() + location.search);
@@ -155,7 +161,7 @@ function gambarSidebar() {
     ? `<form class="caribar" action="cari.html" method="get" role="search"><span class="ikon" data-lucide="search"></span><input type="search" name="q" placeholder="Cari produk atau kode rak…" aria-label="Cari produk"></form>`
     : "";
   isi("side", `<a class="logo" href="index.html">
-  <img src="${db.toko.logo ? urlGambar(db.toko.logo) : "../assets/img/SortikLogo.jpeg"}" alt="Logo toko" width="34"><span class="namatoko"><b>${esc(db.toko.nama || "SORTIK")}</b><i>with SORTIK</i></span>
+  <img src="${db.toko.logo ? urlGambar(db.toko.logo) : "../assets/img/SortikLogo.jpeg"}" alt="Logo toko" width="34"><span class="namatoko"><b>${esc(db.toko.nama || "SORTIK")}</b><i>SORTIK</i></span>
 </a>
 <nav>${MENU[peran].map(([grup, item]) => `<div class="navgrup"><span class="navjudul">${grup}</span>${item.map(([ikon, label, href, ekstra = "", singkat = label]) =>
     `<a class="${[href === berkas && "on", utama && !utama.includes(href) && "sekunder"].filter(Boolean).join(" ")}" href="${href}"${href === berkas ? ' aria-current="page"' : ""}><span class="ikon" data-lucide="${ikon}"></span><span class="lengkap">${label}</span><span class="pendek">${singkat}</span> ${ekstra}</a>`).join("")}</div>`).join("")}
@@ -253,6 +259,21 @@ function pasangLainnya() {
   document.addEventListener("keydown", tutupLainnya);
 }
 
+/* guest on a cart/orders/history page opened by direct URL: just a bottom toast with a login link */
+function tampilAjakanMasuk(teks) {
+  document.querySelector("main")?.querySelectorAll(":scope > :not(.head)").forEach((e) => e.remove());
+  notif(teks, { href: keMasuk(), label: "Masuk", tetap: true });
+}
+
+/* guest taps Keranjang/Pesanan/Riwayat in the menu: stay on the page, show the toast instead */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("#side a[href]");
+  const teks = a && db.akun && db.akun.id == null && AJAKAN_MASUK[a.getAttribute("href")];
+  if (!teks) return;
+  e.preventDefault();
+  notif(teks, { href: keMasuk(), label: "Masuk" });
+});
+
 async function mulaiAplikasi(mulai) {
   gambarSidebar();
   muatLucide();
@@ -260,6 +281,8 @@ async function mulaiAplikasi(mulai) {
     await muatData();
     gambarSidebar();
     if (peran === "admin" || peran === "staff") pantauPesananMasuk();
+    const ajakan = db.akun.id == null && AJAKAN_MASUK[halamanIni()];
+    if (ajakan) return tampilAjakanMasuk(ajakan);
     mulai();
   } catch (error) {
     console.error("Gagal memuat data:", error);

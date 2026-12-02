@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/* Router API SORTIK. Semua jalur diawali /api (lihat bagian Deployment di README). */
+/* Router API SORTIK. Semua jalur diawali /api */
 
 require __DIR__ . '/../src/http.php';
 require __DIR__ . '/../src/db.php';
@@ -19,7 +19,7 @@ pasang_penanganan_galat();
 kirim_header_aman();
 periksa_origin();
 
-/* [metode, pola jalur, fungsi penangan] — tambahkan rute baru di sini */
+/* [metode, pola jalur, fungsi penangan] */
 $rute = [
     ['GET',  '#^/kesehatan$#', 'kesehatan'],
     ['GET',  '#^/toko$#',      'toko_baca'],

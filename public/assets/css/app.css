@@ -323,6 +323,7 @@ textarea.salah { border-color: var(--bahaya-kuat); }
 /* notifikasi (melayang, boleh bayangan) */
 #notif { position: fixed; left: 50%; bottom: 22px; z-index: 40; max-width: calc(100% - 32px); padding: 11px 18px; font-size: var(--fs-4); font-weight: 600; color: #fff; background: var(--tinta); border-radius: var(--r-pil); box-shadow: var(--melayang); opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity .18s, transform .18s; }
 #notif.tampil { opacity: 1; transform: translate(-50%, 0); }
+#notif.tampil a { pointer-events: auto; }
 .bubble-pesanan:not([hidden]) {
   position: fixed;
   right: 20px;

@@ -53,7 +53,7 @@ const urlGambar = (value) => {
 /* masukkan ke keranjang (di server). Pengunjung diarahkan masuk dulu. Mengembalikan true bila berhasil. */
 async function masukKeranjang(id, n = 1) {
   const r = await keranjangTambah(id, n);
-  if (r.masuk) { notif("Masuk dulu untuk berbelanja."); setTimeout(() => { location.href = keMasuk(); }, 900); return false; }
+  if (r.masuk) { notif("Masuk dulu untuk berbelanja.", { href: keMasuk(), label: "Masuk" }); return false; }
   if (r.error) { notif(r.error); return false; }
   gambarSidebar();
   return true;
@@ -143,7 +143,7 @@ function notif(teks, aksi) {
   t.innerHTML = esc(String(teks)) + (aksi ? ` <a href="${aksi.href}">${esc(aksi.label)}</a>` : "");
   t.classList.add("tampil");
   clearTimeout(notif.waktu);
-  notif.waktu = setTimeout(() => t.classList.remove("tampil"), 2600);
+  notif.waktu = aksi?.tetap || setTimeout(() => t.classList.remove("tampil"), aksi ? 5000 : 2600);
 }
 
 /* ---------- dialog konfirmasi (pengganti confirm) ---------- */

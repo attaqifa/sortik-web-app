@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/* Pembantu HTTP: kirim JSON, baca JSON, galat seragam. */
+/* Pembantu HTTP: kirim JSON, baca JSON. */
 
 final class GalatHttp extends RuntimeException
 {
@@ -26,7 +26,7 @@ function kirim_json(mixed $data, int $status = 200): never
     exit;
 }
 
-/* respons umum ke klien; rincian teknis hanya masuk log server */
+/* respons umum ke klien*/
 function pasang_penanganan_galat(): void
 {
     ini_set('display_errors', '0');
@@ -39,7 +39,7 @@ function pasang_penanganan_galat(): void
     });
 }
 
-/* badan permintaan sebagai array; wajib Content-Type: application/json */
+/* badan permintaan sebagai array */
 function baca_json(): array
 {
     $tipe = strtolower(explode(';', $_SERVER['CONTENT_TYPE'] ?? '')[0]);

@@ -38,7 +38,7 @@ function db_satu(string $sql, array $param = []): ?array
     return $baris === false ? null : $baris;
 }
 
-/* jalankan $fn dalam satu transaksi; galat apa pun membatalkan semuanya */
+/* jalankan $fn dalam satu transaks */
 function transaksi(callable $fn): mixed
 {
     $pdo = pdo();
